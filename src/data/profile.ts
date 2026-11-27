@@ -1,5 +1,8 @@
 ﻿import type { Lang } from '../i18n/ui';
 import { yearsOfExperience } from './career';
+import blocomaxImg from '../assets/projects/blocomax.png';
+import bibliImg from '../assets/projects/bibli.png';
+import strcommentsImg from '../assets/projects/strcomments.png';
 
 type Localized = Record<Lang, string>;
 
@@ -25,7 +28,7 @@ export const stats: { value: string; label: Localized }[] = [
 export const skillGroups: { title: Localized; items: string[] }[] = [
   {
     title: { en: 'Frontend', 'pt-br': 'Frontend' },
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Angular', 'RxJS', 'Micro-Frontends', 'Tailwind CSS', 'Sass/SCSS', 'HTML5', 'CSS3'],
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Angular', 'RxJS', 'Astro', 'Vue', 'Micro-Frontends', 'Tailwind CSS', 'Sass/SCSS', 'HTML5', 'CSS3'],
   },
   {
     title: { en: 'UX, accessibility & performance', 'pt-br': 'UX, acessibilidade e performance' },
@@ -37,7 +40,7 @@ export const skillGroups: { title: Localized; items: string[] }[] = [
   },
   {
     title: { en: 'Cloud & DevOps', 'pt-br': 'Cloud e DevOps' },
-    items: ['AWS', 'Serverless', 'Docker', 'CI/CD', 'Git', 'Azure DevOps'],
+    items: ['AWS', 'Serverless', 'Vercel', 'Firebase', 'Docker', 'CI/CD', 'Git', 'Azure DevOps'],
   },
   {
     title: { en: 'Quality & process', 'pt-br': 'Qualidade e processo' },
@@ -100,49 +103,57 @@ export const journey: { period: Localized; role: Localized; place: string; text:
 ];
 
 export type Project = {
-  title: string;
+  /** Nome próprio (igual nos dois idiomas) ou título traduzido. */
+  title: string | Localized;
   /** Aceita **negrito**. */
   description: Localized;
   stack: string[];
   live?: string;
   repo?: string;
+  /** Print do projeto em 16:9 (ideal 1600 × 900), salvo em src/assets/projects/. */
+  image?: ImageMetadata;
+  /** Esconde o card do site sem apagar os dados. */
+  hidden?: boolean;
   /** Marca o card como conteúdo de exemplo até os projetos reais serem adicionados. */
   placeholder?: boolean;
 };
 
-// TODO: substituir pelos 2 ou 3 projetos reais.
 export const projects: Project[] = [
   {
-    title: 'Project One',
+    title: 'Blocomax',
     description: {
-      en: 'Short description of the **problem** this project solves, your role and the **result**.',
-      'pt-br': 'Breve descrição do **problema** que o projeto resolve, seu papel e o **resultado**.',
+      en: 'Corporate website for a **construction company**, showcasing completed projects and turning visitors into **quote requests**, with SEO built in. Built solo from scratch with Claude Code, scoring **100 in Lighthouse accessibility and best practices**.',
+      'pt-br': 'Site institucional para uma **empresa de construção**, com a vitrine de obras concluídas e contatos para **pedidos de orçamento**, já otimizado para SEO. Desenvolvido sozinho do zero com o Claude Code, com **nota 100 em acessibilidade e boas práticas no Lighthouse**.',
     },
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    live: '#',
-    repo: '#',
-    placeholder: true,
+    stack: ['Astro', 'Vue', 'TypeScript', 'Firebase Hosting'],
+    live: 'https://blocomax-institucional.web.app/',
+    repo: 'https://github.com/EduardoPisoni/blocomax-institucional',
+    image: blocomaxImg,
   },
   {
-    title: 'Project Two',
+    title: { en: 'Librarian Consultant', 'pt-br': 'Bibliotecária Consultora' },
     description: {
-      en: 'Short description of the **problem** this project solves, your role and the **result**.',
-      'pt-br': 'Breve descrição do **problema** que o projeto resolve, seu papel e o **resultado**.',
+      en: 'Website for a **librarian consultant**, presenting her collection-management services and making it easy for schools and companies to **request a quote**. Built solo from scratch with Claude Code and Codex.',
+      'pt-br': 'Site de divulgação para uma **bibliotecária consultora**, apresentando os serviços de gestão de acervos e facilitando o **pedido de orçamento** por escolas e empresas. Desenvolvido sozinho do zero com o Claude Code e o Codex.',
     },
-    stack: ['React', 'Node.js', 'PostgreSQL'],
-    live: '#',
-    repo: '#',
-    placeholder: true,
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    // TODO: trocar pelo domínio definitivo quando a cliente comprar.
+    live: 'https://bibli-app.vercel.app/',
+    repo: 'https://github.com/EduardoPisoni/bibli-app',
+    image: bibliImg,
   },
   {
-    title: 'Project Three',
+    title: 'strcomments',
     description: {
-      en: 'Short description of the **problem** this project solves, your role and the **result**.',
-      'pt-br': 'Breve descrição do **problema** que o projeto resolve, seu papel e o **resultado**.',
+      en: 'Web tool that generates **structured code comments** in a few clicks, created to speed up a **daily task at work**. A personal, non-commercial project, built entirely by me.',
+      'pt-br': 'Ferramenta web que gera **comentários estruturados para código** em poucos cliques, criada para agilizar uma **tarefa do dia a dia no trabalho**. Projeto pessoal, sem fins comerciais, feito inteiramente por mim.',
     },
-    stack: ['Astro', 'React', 'Motion'],
-    live: '#',
-    repo: '#',
-    placeholder: true,
+    stack: ['JavaScript', 'HTML', 'CSS', 'Bootstrap'],
+    live: 'https://strcomments.web.app/',
+    image: strcommentsImg,
+    // Escondido até o projeto ser melhorado.
+    hidden: true,
+    // TODO: voltar com o link quando o código for enviado (hoje o repositório só tem o README).
+    // repo: 'https://github.com/EduardoPisoni/strcomments',
   },
 ];

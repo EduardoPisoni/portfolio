@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
 import { projects } from '../data/profile';
@@ -7,20 +8,46 @@ import { rich } from '../i18n/rich';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
+
+const visible = projects.filter((p) => !p.hidden);
+// Com 3 ou mais projetos, 3 colunas no desktop; com menos, 2 colunas para não sobrar espaço vazio.
+const threeCols = visible.length >= 3;
 ---
 
 <section id="projects" class="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="projects-title">
   <SectionHeading index="03" title={t('projects.title')} id="projects-title" />
   <p data-reveal class="-mt-6 mb-12 max-w-2xl text-muted sm:text-lg">{t('projects.intro')}</p>
 
-  <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <ul class:list={['grid gap-6 md:grid-cols-2', threeCols && 'lg:grid-cols-3']}>
     {
-      projects.map((p) => (
+      visible.map((p) => {
+        const title = typeof p.title === 'string' ? p.title : p.title[lang];
+        return (
         <li data-reveal>
           <article class="glow-card group flex h-full flex-col rounded-2xl border border-line bg-surface/70 transition-transform duration-300 hover:-translate-y-1">
             <div class="relative aspect-video overflow-hidden rounded-t-2xl border-b border-line bg-gradient-to-br from-surface-2 via-surface to-bg">
-              <div class="grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
-              <span class="absolute inset-0 grid place-items-center font-mono text-sm text-muted/70">{'{ preview }'}</span>
+              {p.image ? (
+                <>
+                  <Image
+                    src={p.image}
+                    alt={`${t('projects.screenshot')} ${title}`}
+                    widths={[400, 720, 1440]}
+                    sizes={`(min-width: 1024px) ${threeCols ? 370 : 560}px, (min-width: 768px) 50vw, 100vw`}
+                    loading="lazy"
+                    class="size-full object-cover object-top transition-[filter,scale] duration-500 group-hover:scale-[1.03] [@media(hover:hover)]:brightness-[.82] [@media(hover:hover)]:contrast-[1.05] [@media(hover:hover)]:grayscale-[20%] group-hover:brightness-100 group-hover:grayscale-0 group-focus-within:brightness-100 group-focus-within:grayscale-0"
+                  />
+                  {/* Mesmo tom da foto do About, só em telas com mouse (no celular não há hover para revelar as cores). */}
+                  <div
+                    class="pointer-events-none absolute inset-0 hidden bg-accent/15 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 group-focus-within:opacity-0 [@media(hover:hover)]:block"
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                <>
+                  <div class="grid-bg absolute inset-0 opacity-60" aria-hidden="true" />
+                  <span class="absolute inset-0 grid place-items-center font-mono text-sm text-muted/70">{'{ preview }'}</span>
+                </>
+              )}
               {p.placeholder && (
                 <span class="absolute top-3 left-3 rounded-full bg-accent-2/20 px-2.5 py-0.5 font-mono text-xs text-accent-2">
                   {t('projects.placeholder')}
@@ -28,7 +55,7 @@ const t = useTranslations(lang);
               )}
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <h3 class="text-xl font-semibold text-fg transition-colors group-hover:text-accent">{p.title}</h3>
+              <h3 class="text-xl font-semibold text-fg transition-colors group-hover:text-accent">{title}</h3>
               <p class="mt-3 flex-1 text-muted" set:html={rich(p.description[lang])} />
               <ul class="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-accent/90" aria-label="Stack">
                 {p.stack.map((s) => <li>{s}</li>)}
@@ -38,21 +65,22 @@ const t = useTranslations(lang);
                   <a href={p.live} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-fg transition-colors hover:text-accent">
                     <Icon name="external" class="size-4" />
                     {t('projects.live')}
-                    <span class="sr-only">: {p.title}</span>
+                    <span class="sr-only">: {title}</span>
                   </a>
                 )}
                 {p.repo && (
                   <a href={p.repo} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent">
                     <Icon name="github" class="size-4" />
                     {t('projects.code')}
-                    <span class="sr-only">: {p.title}</span>
+                    <span class="sr-only">: {title}</span>
                   </a>
                 )}
               </div>
             </div>
           </article>
         </li>
-      ))
+        );
+      })
     }
   </ul>
 </section>

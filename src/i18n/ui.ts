@@ -69,6 +69,7 @@ export const ui = {
     'projects.live': 'Live site',
     'projects.code': 'Source code',
     'projects.placeholder': 'Placeholder',
+    'projects.screenshot': 'Screenshot of',
 
     'contact.title': "Let's work together",
     'contact.intro':
@@ -147,6 +148,7 @@ export const ui = {
     'projects.live': 'Ver site',
     'projects.code': 'Código-fonte',
     'projects.placeholder': 'Exemplo',
+    'projects.screenshot': 'Captura de tela do projeto',
 
     'contact.title': 'Vamos trabalhar juntos',
     'contact.intro':
