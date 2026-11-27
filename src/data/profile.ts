@@ -12,6 +12,8 @@ export const profile = {
   whatsapp: 'https://wa.me/5551997382073',
   whatsappLabel: '+55 51 99738-2073',
   cv: '/cv/Eduardo-Pisoni-Frontend-CV.pdf',
+  /** Mostra a faixa amarela de "site em construção" no topo. Mude para false quando o site estiver pronto. */
+  underConstruction: true,
 };
 
 export const stats: { value: string; label: Localized }[] = [

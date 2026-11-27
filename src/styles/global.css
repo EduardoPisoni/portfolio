@@ -16,10 +16,19 @@
   --color-accent-2: #818cf8;
 }
 
+/* Altura total do cabeçalho fixo (menu de 4rem + faixa de 2rem, quando existir). */
+:root {
+  --header-h: 4rem;
+}
+:root:has(#construction-banner) {
+  --header-h: 6rem;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* As seções já têm padding no topo, então basta descontar o cabeçalho fixo. */
+    scroll-padding-top: var(--header-h);
     color-scheme: dark;
   }
 
