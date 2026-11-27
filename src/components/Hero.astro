@@ -19,9 +19,11 @@ const t = useTranslations(lang);
 
   <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
     <p data-hero class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs text-muted sm:text-sm">
-      <span class="relative flex size-2">
-        <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none"></span>
-        <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+      <span class="relative flex size-2" aria-hidden="true">
+        <!-- Duas ondas defasadas para o pulso de "disponível" ter mais presença. -->
+        <span class="status-wave absolute inline-flex size-full rounded-full bg-accent"></span>
+        <span class="status-wave absolute inline-flex size-full rounded-full bg-accent"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-accent shadow-[0_0_8px_1px] shadow-accent/70"></span>
       </span>
       {t('hero.status')}
     </p>
@@ -91,3 +93,29 @@ const t = useTranslations(lang);
     });
   }
 </script>
+
+<style>
+  /* Pulso do selo "Open to remote work": onda mais forte e maior que o animate-ping padrão. */
+  .status-wave {
+    animation: status-wave 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .status-wave + .status-wave {
+    animation-delay: 0.8s;
+  }
+  @keyframes status-wave {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .status-wave {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>

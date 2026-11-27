@@ -62,7 +62,15 @@ const t = useTranslations(lang);
     {
       journey.map((j) => (
         <li data-reveal class="relative">
-          <span class="absolute top-1.5 -left-[37px] size-3 rounded-full border-2 border-accent bg-bg" aria-hidden="true" />
+          {/* Cargo atual (período "— Present") tem a bolinha preenchida; os anteriores, só a borda. */}
+          <span
+            class:list={[
+              // top-7: centro da 1ª linha do título (data 16px + mt-1 4px + metade da linha de 28px - metade da bolinha).
+              'absolute top-7 -left-[37px] size-3 rounded-full border-2 border-accent',
+              j.period.en.includes('Present') ? 'bg-accent' : 'bg-bg',
+            ]}
+            aria-hidden="true"
+          />
           <p class="font-mono text-xs text-muted">{j.period[lang]}</p>
           <p class="mt-1 text-lg font-semibold text-fg">
             {j.role[lang]} <span class="text-accent"><span aria-hidden="true">·</span> {j.place}</span>

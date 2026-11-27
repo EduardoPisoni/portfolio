@@ -43,7 +43,11 @@ const short: Record<Lang, string> = { en: 'EN', 'pt-br': 'PT' };
   }
   <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
     <a href={`${home}#top`} class="group font-mono text-sm font-semibold tracking-tight">
-      <span class="text-accent transition-transform group-hover:inline-block">&lt;</span>EP<span class="text-accent"> /&gt;</span>
+      <span class="text-accent transition-transform group-hover:inline-block">&lt;</span>EP<span
+        class="logo-attr inline-block max-w-0 overflow-hidden align-bottom whitespace-pre"
+        aria-hidden="true"
+        ><span class="text-muted"> role=</span><span class="text-accent-2">"Senior Frontend"</span></span
+      ><span class="text-accent"> /&gt;</span>
       <span class="sr-only">Eduardo Pisoni</span>
     </a>
 
@@ -55,9 +59,9 @@ const short: Record<Lang, string> = { en: 'EN', 'pt-br': 'PT' };
               <a
                 href={l.href}
                 aria-current={l.current ? 'page' : undefined}
-                class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg"
+                class="nav-link rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg"
               >
-                <span class="font-mono text-xs text-accent">0{i + 1}.</span> {l.label}
+                <span class="font-mono text-xs text-accent">0{i + 1}<span class="nav-dot">.</span></span> {l.label}
               </a>
             </li>
           ))
@@ -117,6 +121,50 @@ const short: Record<Lang, string> = { en: 'EN', 'pt-br': 'PT' };
 </header>
 
 <style>
+  /*
+   * Logo: no hover a tag "abre" e o atributo é digitado letra por letra.
+   * A fonte é monoespaçada, então cada passo de steps() revela exatamente 1 caractere.
+   * ` role="Senior Frontend"` tem 23 caracteres; ajuste --chars se mudar o texto.
+   */
+  .logo-attr {
+    --chars: 23;
+    border-right: 1px solid transparent;
+    transition: max-width 0.25s steps(var(--chars), end);
+  }
+  /* Só a partir de 640px, para não empurrar o menu em telas pequenas. */
+  @media (hover: hover) and (min-width: 640px) {
+    .group:hover .logo-attr,
+    .group:focus-visible .logo-attr {
+      max-width: calc(var(--chars) * 1ch + 1px);
+      border-right-color: var(--color-accent);
+      transition: max-width 0.9s steps(var(--chars), end);
+      animation: logo-caret 0.8s step-end 0.9s infinite;
+    }
+  }
+  @keyframes logo-caret {
+    50% {
+      border-right-color: transparent;
+    }
+  }
+  /* Links do menu: o "." depois do número pisca como um cursor no hover. */
+  .nav-link:hover .nav-dot,
+  .nav-link:focus-visible .nav-dot {
+    animation: nav-blink 0.8s step-end infinite;
+  }
+  @keyframes nav-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-dot,
+    .logo-attr {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
   #menu-toggle[aria-expanded='true'] .menu-bar:first-child {
     transform: translateY(5px) rotate(45deg);
   }
