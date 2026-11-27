@@ -5,12 +5,19 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 
+import sitemap from '@astrojs/sitemap';
+
 // https://astro.build/config
 export default defineConfig({
-  // TODO: trocar pelo domínio definitivo quando for comprado.
-  site: 'https://example.com',
+  site: 'https://eduardopisoni.dev',
 
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({
+      // Gera as alternativas hreflang (en / pt-BR) dentro do sitemap.
+      i18n: { defaultLocale: 'en', locales: { en: 'en', 'pt-br': 'pt-BR' } },
+    }),
+  ],
 
   i18n: {
     locales: ['en', 'pt-br'],
