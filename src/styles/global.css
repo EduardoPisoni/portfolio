@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-bg: #07080c;
+  --color-surface: #0e1017;
+  --color-surface-2: #151823;
+  --color-line: #222634;
+  --color-fg: #e8eaf0;
+  --color-muted: #9198a8;
+  --color-accent: #5eead4;
+  --color-accent-2: #818cf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Luz que acompanha o cursor (posição definida via JS em --mx/--my). */
+.spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 20%),
+    color-mix(in oklab, var(--color-accent) 9%, transparent),
+    transparent 70%
+  );
+  transition: background 0.15s linear;
+}
+
+/* Grade sutil de fundo no hero. */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* Borda iluminada dos cards, seguindo o cursor dentro do card. */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    400px circle at var(--cx, 50%) var(--cy, 50%),
+    color-mix(in oklab, var(--color-accent) 70%, transparent),
+    transparent 45%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+.glow-card:hover::before,
+.glow-card:focus-within::before {
+  opacity: 1;
+}
+
+/* Texto com gradiente animado. */
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2), var(--color-accent));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Estado inicial dos elementos revelados no scroll (só com JS ativo). */
+.js [data-reveal],
+.js [data-hero] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Impressão (Ctrl+P na página do currículo): fundo branco e sem elementos decorativos. */
+@media print {
+  :root {
+    --color-bg: #fff;
+    --color-surface: #fff;
+    --color-surface-2: #fff;
+    --color-line: #d4d4d8;
+    --color-fg: #111;
+    --color-muted: #3f3f46;
+    --color-accent: #0f766e;
+  }
+  .spotlight,
+  #scroll-progress,
+  #site-header,
+  footer,
+  [data-print-hide] {
+    display: none !important;
+  }
+  .js [data-reveal],
+  .js [data-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-hero] {
+    opacity: 1;
+    transform: none;
+  }
+  .text-gradient {
+    animation: none;
+  }
+  .spotlight {
+    display: none;
+  }
+}

@@ -1,0 +1,184 @@
+import { yearsOfExperience } from '../data/career';
+
+export const languages = {
+  en: 'English',
+  'pt-br': 'Português',
+} as const;
+
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export const ui = {
+  en: {
+    'meta.title': 'Eduardo Pisoni · Senior Frontend Engineer',
+    'meta.description':
+      'Senior software engineer with {years}+ years building web applications with React, Next.js and TypeScript. Open to remote work.',
+
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.contact': 'Contact',
+    'nav.cv': 'Resume',
+    'nav.skip': 'Skip to content',
+    'nav.menu': 'Menu',
+    'nav.lang': 'Language',
+
+    'hero.greeting': "Hi, I'm",
+    'hero.role': 'Senior Software Engineer · Frontend',
+    'hero.tagline':
+      'I build **fast, accessible** and well-crafted web interfaces with **React, Next.js and TypeScript**, backed by **{years}+ years** of full stack experience.',
+    'hero.status': 'Open to remote work · UTC-3',
+    'hero.contact': 'Contact me',
+    'hero.cv': 'View CV',
+
+    'cv.metaTitle': 'Resume · Eduardo Pisoni',
+    'cv.metaDescription':
+      'Resume of Eduardo Pisoni, senior software engineer focused on frontend with React, Next.js and TypeScript.',
+    'cv.back': 'Back to portfolio',
+    'cv.download': 'Download PDF',
+    'cv.downloadNote': 'PDF version in English',
+    'cv.summary': 'Summary',
+    'cv.experience': 'Experience',
+    'cv.skills': 'Technical skills',
+    'cv.education': 'Education',
+    'cv.courses': 'Courses & certifications',
+    'cv.languages': 'Languages',
+    'cv.location': 'Novo Hamburgo, Brazil · Open to remote work (UTC-3)',
+
+    'about.title': 'About me',
+    'about.p1':
+      "I'm a developer from southern Brazil who fell in love with the web while studying IT in high school. Since then I've spent **{years}+ years turning ideas into products people actually use**: from small business websites to insurance platforms that serve thousands of customers.",
+    'about.p2':
+      'Today I **lead a team of three developers** at Lighthouse, where I help shape a **micro-frontend architecture on AWS** and build the interfaces that connect customers with **8 insurance partners**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
+    'about.p3':
+      "Outside of work, I'm studying Software Engineering and always experimenting with new tools, including **AI-assisted workflows**. I'm now looking for **an international team** where I can keep growing and make a real impact.",
+    'about.photoAlt': 'Photo of Eduardo Pisoni',
+    'about.journey': 'Journey',
+    'about.present': 'Present',
+
+    'skills.title': 'Skills',
+    'skills.intro': 'The tools I use every day to ship **reliable products**, from the **interface** down to the **cloud**.',
+    'skills.core': 'core skill',
+    'skills.coreLabel': 'Core',
+    'skills.legend': '= where I have the most experience',
+
+    'projects.title': 'Projects',
+    'projects.intro': 'A selection of things I have built.',
+    'projects.live': 'Live site',
+    'projects.code': 'Source code',
+    'projects.placeholder': 'Placeholder',
+
+    'contact.title': "Let's work together",
+    'contact.intro':
+      "I'm open to **remote opportunities with international teams**. Send me a message and I'll get back to you **within 24 hours**.",
+    'contact.name': 'Name',
+    'contact.email': 'Email',
+    'contact.message': 'Message',
+    'contact.send': 'Send message',
+    'contact.sending': 'Sending…',
+    'contact.success': 'Thanks! Your message was sent. I will reply soon.',
+    'contact.error': 'Something went wrong. Please try again or email me directly.',
+    'contact.invalid': 'Please fill in all fields with a valid email.',
+    'contact.or': 'Or reach me directly',
+    'contact.honeypot': 'Leave this field empty',
+
+    'footer.built': 'Designed and built by Eduardo Pisoni with Astro, React and Tailwind CSS.',
+    'footer.top': 'Back to top',
+  },
+  'pt-br': {
+    'meta.title': 'Eduardo Pisoni · Engenheiro Frontend Sênior',
+    'meta.description':
+      'Engenheiro de software sênior com mais de {years} anos criando aplicações web com React, Next.js e TypeScript. Disponível para trabalho remoto.',
+
+    'nav.about': 'Sobre',
+    'nav.skills': 'Habilidades',
+    'nav.projects': 'Projetos',
+    'nav.contact': 'Contato',
+    'nav.cv': 'Currículo',
+    'nav.skip': 'Pular para o conteúdo',
+    'nav.menu': 'Menu',
+    'nav.lang': 'Idioma',
+
+    'hero.greeting': 'Olá, eu sou',
+    'hero.role': 'Engenheiro de Software Sênior · Frontend',
+    'hero.tagline':
+      'Crio interfaces web **rápidas, acessíveis** e bem acabadas com **React, Next.js e TypeScript**, com **mais de {years} anos** de experiência full stack.',
+    'hero.status': 'Disponível para trabalho remoto · UTC-3',
+    'hero.contact': 'Fale comigo',
+    'hero.cv': 'Ver currículo',
+
+    'cv.metaTitle': 'Currículo · Eduardo Pisoni',
+    'cv.metaDescription':
+      'Currículo de Eduardo Pisoni, engenheiro de software sênior com foco em frontend com React, Next.js e TypeScript.',
+    'cv.back': 'Voltar ao portfólio',
+    'cv.download': 'Baixar PDF',
+    'cv.downloadNote': 'Versão em PDF em inglês',
+    'cv.summary': 'Resumo',
+    'cv.experience': 'Experiência',
+    'cv.skills': 'Habilidades técnicas',
+    'cv.education': 'Formação',
+    'cv.courses': 'Cursos e certificações',
+    'cv.languages': 'Idiomas',
+    'cv.location': 'Novo Hamburgo, Brasil · Disponível para trabalho remoto (UTC-3)',
+
+    'about.title': 'Sobre mim',
+    'about.p1':
+      'Sou um desenvolvedor do sul do Brasil que se apaixonou pela web durante o curso técnico de informática. Desde então, passei **mais de {years} anos transformando ideias em produtos que as pessoas realmente usam**: de sites para pequenas empresas a plataformas de seguros que atendem milhares de clientes.',
+    'about.p2':
+      'Hoje **lidero um time de três desenvolvedores** na Lighthouse, onde ajudo a construir uma **arquitetura de micro-frontends na AWS** e desenvolvo as interfaces que conectam clientes a **8 parceiros de seguros**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
+    'about.p3':
+      'Fora do trabalho, curso Engenharia de Software e estou sempre testando ferramentas novas, incluindo **fluxos de trabalho com IA**. Agora busco **um time internacional** onde eu possa continuar crescendo e gerar impacto real.',
+    'about.photoAlt': 'Foto de Eduardo Pisoni',
+    'about.journey': 'Trajetória',
+    'about.present': 'Atual',
+
+    'skills.title': 'Habilidades',
+    'skills.intro': 'As ferramentas que uso no dia a dia para entregar **produtos confiáveis**, da **interface** até a **nuvem**.',
+    'skills.core': 'principal',
+    'skills.coreLabel': 'Principal',
+    'skills.legend': '= onde tenho mais experiência',
+
+    'projects.title': 'Projetos',
+    'projects.intro': 'Uma seleção de coisas que construí.',
+    'projects.live': 'Ver site',
+    'projects.code': 'Código-fonte',
+    'projects.placeholder': 'Exemplo',
+
+    'contact.title': 'Vamos trabalhar juntos',
+    'contact.intro':
+      'Estou aberto a **oportunidades remotas com times internacionais**. Me mande uma mensagem e respondo **em até 24 horas**.',
+    'contact.name': 'Nome',
+    'contact.email': 'E-mail',
+    'contact.message': 'Mensagem',
+    'contact.send': 'Enviar mensagem',
+    'contact.sending': 'Enviando…',
+    'contact.success': 'Obrigado! Sua mensagem foi enviada. Respondo em breve.',
+    'contact.error': 'Algo deu errado. Tente novamente ou me mande um e-mail.',
+    'contact.invalid': 'Preencha todos os campos com um e-mail válido.',
+    'contact.or': 'Ou fale comigo diretamente',
+    'contact.honeypot': 'Deixe este campo vazio',
+
+    'footer.built': 'Criado e desenvolvido por Eduardo Pisoni com Astro, React e Tailwind CSS.',
+    'footer.top': 'Voltar ao topo',
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)['en'];
+
+/** Valores dinâmicos que podem aparecer nos textos como {nome}. */
+const vars: Record<string, string> = {
+  years: String(yearsOfExperience),
+};
+
+/** Substitui {nome} pelos valores dinâmicos (ex.: {years}). */
+export function interpolate(text: string): string {
+  return text.replace(/\{(\w+)\}/g, (m, name: string) => vars[name] ?? m);
+}
+
+export function useTranslations(lang: Lang) {
+  return (key: UIKey): string => interpolate(ui[lang][key] ?? ui[defaultLang][key]);
+}
+
+export function getLang(locale: string | undefined): Lang {
+  return locale && locale in languages ? (locale as Lang) : defaultLang;
+}

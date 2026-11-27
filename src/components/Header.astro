@@ -1,0 +1,143 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLang, languages, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  /** Caminho da página atual sem o prefixo de idioma ('' = home). */
+  path?: string;
+}
+
+const { path = '' } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Na home as âncoras são locais; nas outras páginas apontam para a home.
+const home = path ? getRelativeLocaleUrl(lang) : '';
+const cvHref = getRelativeLocaleUrl(lang, 'cv');
+
+const links = [
+  { href: `${home}#about`, label: t('nav.about') },
+  { href: `${home}#skills`, label: t('nav.skills') },
+  { href: `${home}#projects`, label: t('nav.projects') },
+  { href: `${home}#contact`, label: t('nav.contact') },
+  { href: cvHref, label: t('nav.cv'), current: path === 'cv' },
+];
+
+const langs = Object.keys(languages) as Lang[];
+const short: Record<Lang, string> = { en: 'EN', 'pt-br': 'PT' };
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-40 border-b border-transparent transition-[background-color,border-color] duration-300 data-[scrolled]:border-line/70 data-[scrolled]:bg-bg/75 data-[scrolled]:backdrop-blur-md"
+>
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
+    <a href={`${home}#top`} class="group font-mono text-sm font-semibold tracking-tight">
+      <span class="text-accent transition-transform group-hover:inline-block">&lt;</span>EP<span class="text-accent"> /&gt;</span>
+      <span class="sr-only">Eduardo Pisoni</span>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2">
+      <ul id="nav-links" class="hidden items-center gap-1 lg:flex">
+        {
+          links.map((l, i) => (
+            <li>
+              <a
+                href={l.href}
+                aria-current={l.current ? 'page' : undefined}
+                class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg"
+              >
+                <span class="font-mono text-xs text-accent">0{i + 1}.</span> {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="ml-1 flex items-center rounded-full border border-line p-0.5 font-mono text-xs" role="group" aria-label={t('nav.lang')}>
+        {
+          langs.map((l) => (
+            <a
+              href={getRelativeLocaleUrl(l, path)}
+              hreflang={l}
+              lang={l}
+              data-lang-link
+              aria-current={l === lang ? 'true' : undefined}
+              aria-label={languages[l]}
+              class:list={[
+                'rounded-full px-2.5 py-1 transition-colors',
+                l === lang ? 'bg-accent text-bg' : 'text-muted hover:text-fg',
+              ]}
+            >
+              {short[l]}
+            </a>
+          ))
+        }
+      </div>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="ml-1 grid size-10 place-items-center rounded-md text-fg lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only">{t('nav.menu')}</span>
+        <span class="relative block h-3 w-5" aria-hidden="true">
+          <span class="menu-bar absolute top-0 left-0 h-0.5 w-5 bg-current transition-transform"></span>
+          <span class="menu-bar absolute bottom-0 left-0 h-0.5 w-5 bg-current transition-transform"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-bg/95 backdrop-blur-md lg:hidden">
+    <ul class="mx-auto flex max-w-6xl flex-col px-4 py-4">
+      {
+        links.map((l, i) => (
+          <li>
+            <a href={l.href} aria-current={l.current ? 'page' : undefined} class="block rounded-md px-2 py-3 text-lg text-fg">
+              <span class="font-mono text-sm text-accent">0{i + 1}.</span> {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  #menu-toggle[aria-expanded='true'] .menu-bar:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+  #menu-toggle[aria-expanded='true'] .menu-bar:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('hidden', !open);
+    if (open) header.setAttribute('data-scrolled', '');
+    else onScroll();
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+
+  // Mantém a seção atual ao trocar de idioma.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+    });
+  });
+</script>

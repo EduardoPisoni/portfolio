@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLang, languages, useTranslations } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Caminho da página sem o prefixo de idioma ('' para a home, 'cv' para o currículo). */
+  path?: string;
+}
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { title = t('meta.title'), description = t('meta.description'), path = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang === 'pt-br' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {
+      Object.keys(languages).map((l) => (
+        <link
+          rel="alternate"
+          hreflang={l === 'pt-br' ? 'pt-BR' : 'en'}
+          href={new URL(getRelativeLocaleUrl(l, path), Astro.site)}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(getRelativeLocaleUrl('en', path), Astro.site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pt-br' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="relative min-h-dvh overflow-x-hidden">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
+    >
+      {t('nav.skip')}
+    </a>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div id="scroll-progress" class="fixed top-0 left-0 z-50 h-0.5 w-full origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-2" aria-hidden="true"></div>
+    <slot />
+
+    <script>
+      import { animate, inView, scroll, stagger } from 'motion';
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Luz que segue o cursor (só em dispositivos com mouse).
+      if (window.matchMedia('(pointer: fine)').matches && !reduced) {
+        const root = document.documentElement;
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            root.style.setProperty('--mx', `${e.clientX}px`);
+            root.style.setProperty('--my', `${e.clientY}px`);
+          },
+          { passive: true },
+        );
+      }
+
+      // Borda iluminada dos cards.
+      document.querySelectorAll<HTMLElement>('.glow-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--cx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--cy', `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Barra de progresso do scroll.
+      const bar = document.getElementById('scroll-progress');
+      if (bar) scroll(animate(bar, { scaleX: [0, 1] }, { ease: 'linear' }));
+
+      // Botões magnéticos.
+      if (window.matchMedia('(pointer: fine)').matches && !reduced) {
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width / 2) * 0.25;
+            const y = (e.clientY - r.top - r.height / 2) * 0.35;
+            animate(el, { x, y }, { type: 'spring', stiffness: 300, damping: 20 });
+          });
+          el.addEventListener('pointerleave', () => {
+            animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 15 });
+          });
+        });
+      }
+
+      // Revelar elementos ao entrar na tela.
+      if (!reduced) {
+        const heroItems = document.querySelectorAll('[data-hero]');
+        animate(heroItems, { opacity: [0, 1], y: [24, 0] }, { delay: stagger(0.1, { startDelay: 0.15 }), duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+
+        inView(
+          '[data-reveal]',
+          (el) => {
+            animate(el, { opacity: 1, y: [24, 0] }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+          },
+          { amount: 0.2 },
+        );
+      }
+    </script>
+  </body>
+</html>

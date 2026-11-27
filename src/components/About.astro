@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import photo from '../assets/eu.png';
+import { journey } from '../data/profile';
+import { getLang, useTranslations } from '../i18n/ui';
+import { rich } from '../i18n/rich';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section id="about" class="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="about-title">
+  <SectionHeading index="01" title={t('about.title')} id="about-title" />
+
+  <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    <div class="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+      <p data-reveal set:html={rich(t('about.p1'))} />
+      <p data-reveal set:html={rich(t('about.p2'))} />
+      <p data-reveal set:html={rich(t('about.p3'))} />
+    </div>
+
+    <div data-reveal class="group relative mx-auto h-fit w-full max-w-xs self-start lg:mx-0 lg:mt-2">
+      <div
+        class="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-accent transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="relative aspect-square overflow-hidden rounded-2xl bg-surface-2">
+        <Image
+          src={photo}
+          alt={t('about.photoAlt')}
+          widths={[320, 593]}
+          sizes="(min-width: 1024px) 320px, 80vw"
+          loading="lazy"
+          class="size-full object-cover brightness-[.82] contrast-[1.05] grayscale-[20%] transition-[filter,scale] duration-500 group-hover:scale-[1.03] group-hover:brightness-100 group-hover:grayscale-0"
+        />
+        <!-- Tom da cor de destaque para integrar a foto ao tema escuro; some no hover. -->
+        <div
+          class="pointer-events-none absolute inset-0 bg-accent/15 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-0"
+          aria-hidden="true"
+        >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 data-reveal class="mt-20 mb-8 font-mono text-sm tracking-widest text-accent uppercase">{t('about.journey')}</h3>
+  <ol class="relative space-y-10 border-l border-line pl-8">
+    {
+      journey.map((j) => (
+        <li data-reveal class="relative">
+          <span class="absolute top-1.5 -left-[37px] size-3 rounded-full border-2 border-accent bg-bg" aria-hidden="true" />
+          <p class="font-mono text-xs text-muted">{j.period[lang]}</p>
+          <p class="mt-1 text-lg font-semibold text-fg">
+            {j.role[lang]} <span class="text-accent"><span aria-hidden="true">·</span> {j.place}</span>
+          </p>
+          <p class="mt-2 max-w-2xl text-muted" set:html={rich(j.text[lang])} />
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,63 @@
+---
+import ContactForm from './ContactForm';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { profile } from '../data/profile';
+import { getLang, useTranslations } from '../i18n/ui';
+import { rich } from '../i18n/rich';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const labels = {
+  name: t('contact.name'),
+  email: t('contact.email'),
+  message: t('contact.message'),
+  send: t('contact.send'),
+  sending: t('contact.sending'),
+  success: t('contact.success'),
+  error: t('contact.error'),
+  invalid: t('contact.invalid'),
+  honeypot: t('contact.honeypot'),
+};
+
+const channels = [
+  { icon: 'mail', label: profile.email, href: `mailto:${profile.email}` },
+  { icon: 'linkedin', label: 'LinkedIn', href: profile.linkedin },
+  { icon: 'whatsapp', label: 'WhatsApp', href: profile.whatsapp },
+] as const;
+---
+
+<section id="contact" class="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="contact-title">
+  <SectionHeading index="04" title={t('contact.title')} id="contact-title" />
+
+  <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+    <div data-reveal>
+      <p class="text-base leading-relaxed text-muted sm:text-lg" set:html={rich(t('contact.intro'))} />
+      <p class="mt-10 mb-4 font-mono text-xs tracking-widest text-accent uppercase">{t('contact.or')}</p>
+      <ul class="space-y-3">
+        {
+          channels.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                target={c.href.startsWith('http') ? '_blank' : undefined}
+                rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="group inline-flex items-center gap-3 text-fg transition-colors hover:text-accent"
+              >
+                <span class="grid size-10 place-items-center rounded-full border border-line transition-colors group-hover:border-accent">
+                  <Icon name={c.icon} class="size-4" />
+                </span>
+                <span class="break-all">{c.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div data-reveal class="glow-card relative rounded-2xl border border-line bg-surface/70 p-6 sm:p-8">
+      <ContactForm client:visible labels={labels} lang={lang} />
+    </div>
+  </div>
+</section>

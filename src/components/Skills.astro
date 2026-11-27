@@ -1,0 +1,59 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { coreSkills, skillGroups } from '../data/profile';
+import { getLang, useTranslations } from '../i18n/ui';
+import { rich } from '../i18n/rich';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section id="skills" class="relative mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="skills-title">
+  <SectionHeading index="02" title={t('skills.title')} id="skills-title" />
+  <p data-reveal class="-mt-6 max-w-2xl text-muted sm:text-lg" set:html={rich(t('skills.intro'))} />
+  <p data-reveal class="mt-4 mb-12 inline-flex items-center gap-2 font-mono text-xs text-muted" aria-hidden="true">
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-accent/60 bg-accent/10 px-2 py-0.5 text-accent">
+      <span class="size-1.5 rounded-full bg-accent"></span>
+      {t('skills.coreLabel')}
+    </span>
+    {t('skills.legend')}
+  </p>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      skillGroups.map((g, i) => (
+        <article
+          data-reveal
+          class:list={[
+            'glow-card rounded-2xl border border-line bg-surface/70 p-6 transition-colors hover:bg-surface-2/70',
+            i === 0 && 'sm:col-span-2 lg:col-span-1 lg:row-span-2',
+            // O último grupo ocupa a linha inteira para não deixar buracos na grade.
+            i === skillGroups.length - 1 && i > 0 && 'sm:col-span-2 lg:col-span-3',
+          ]}
+        >
+          <h3 class="mb-4 font-semibold text-fg">{g.title[lang]}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {/* Core primeiro; o sort é estável, então a ordem original se mantém dentro de cada grupo. */}
+            {[...g.items].sort((a, b) => Number(coreSkills.has(b)) - Number(coreSkills.has(a))).map((s) => {
+              const core = coreSkills.has(s);
+              return (
+                <li
+                  class:list={[
+                    'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors sm:text-sm',
+                    core
+                      ? 'border-accent/60 bg-accent/10 text-accent hover:border-accent hover:bg-accent/15'
+                      : 'border-line bg-bg/60 text-muted hover:border-accent/60 hover:text-accent',
+                  ]}
+                >
+                  {core && <span class="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                  {s}
+                  {core && <span class="sr-only"> ({t('skills.core')})</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
