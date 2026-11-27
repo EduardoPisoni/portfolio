@@ -105,6 +105,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 15 });
           });
         });
+
+        // Magnético em camadas: o grupo mede a posição do mouse e cada camada se move com a própria
+        // força (`data-magnetic-layer`). Valor positivo segue o mouse; negativo vai para o lado oposto.
+        document.querySelectorAll<HTMLElement>('[data-magnetic-group]').forEach((group) => {
+          const layers = [...group.querySelectorAll<HTMLElement>('[data-magnetic-layer]')].map((el) => ({
+            el,
+            k: Number(el.dataset.magneticLayer) || 0,
+          }));
+          group.addEventListener('pointermove', (e) => {
+            const r = group.getBoundingClientRect();
+            const dx = e.clientX - r.left - r.width / 2;
+            const dy = e.clientY - r.top - r.height / 2;
+            layers.forEach(({ el, k }) =>
+              animate(el, { x: dx * k, y: dy * k }, { type: 'spring', stiffness: 300, damping: 20 }),
+            );
+          });
+          group.addEventListener('pointerleave', () => {
+            layers.forEach(({ el }) => animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 15 }));
+          });
+        });
       }
 
       // Revelar elementos ao entrar na tela.

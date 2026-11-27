@@ -51,11 +51,13 @@ export const ui = {
     'about.p1':
       "I'm a developer from southern Brazil who fell in love with the web while studying IT in high school. Since then I've spent **{years}+ years turning ideas into products people actually use**: from small business websites to insurance platforms that serve thousands of customers.",
     'about.p2':
-      'Today I **lead a team of three developers** at Lighthouse, where I help shape a **micro-frontend architecture on AWS** and build the interfaces that connect customers with **8 insurance partners**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
+      'Today I **lead a team of three developers**, helping shape a **micro-frontend and microservices architecture on AWS** and building the interfaces and **REST APIs** that connect customers to **10+ insurance partners**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
     'about.p3':
-      "Outside of work, I'm studying Software Engineering and always experimenting with new tools, including **AI-assisted workflows**. I'm now looking for **an international team** where I can keep growing and make a real impact.",
+      "Outside of work, I'm studying Software Engineering and always experimenting with new tools, including **AI-assisted workflows**. I'm also passionate about **music and books**, and there's rarely a day without either.",
+    'about.p4': "I'm now looking for **an international team** where I can keep growing and make a real impact.",
     'about.photoAlt': 'Photo of Eduardo Pisoni',
     'about.journey': 'Journey',
+    'about.more': 'Learn more',
     'about.present': 'Present',
 
     'skills.title': 'Skills',
@@ -130,11 +132,13 @@ export const ui = {
     'about.p1':
       'Sou um desenvolvedor do sul do Brasil que se apaixonou pela web durante o curso técnico de informática. Desde então, passei **mais de {years} anos transformando ideias em produtos que as pessoas realmente usam**: de sites para pequenas empresas a plataformas de seguros que atendem milhares de clientes.',
     'about.p2':
-      'Hoje **lidero um time de três desenvolvedores** na Lighthouse, onde ajudo a construir uma **arquitetura de micro-frontends na AWS** e desenvolvo as interfaces que conectam clientes a **8 parceiros de seguros**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
+      'Hoje **lidero um time de três desenvolvedores**, ajudando a construir uma **arquitetura de micro-frontends e microsserviços na AWS** e desenvolvendo as interfaces e as **APIs REST** que conectam clientes a **mais de 10 parceiros de seguros**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
     'about.p3':
-      'Fora do trabalho, curso Engenharia de Software e estou sempre testando ferramentas novas, incluindo **fluxos de trabalho com IA**. Agora busco **um time internacional** onde eu possa continuar crescendo e gerar impacto real.',
+      'Fora do trabalho, curso Engenharia de Software e estou sempre testando ferramentas novas, incluindo **fluxos de trabalho com IA**. Também sou apaixonado por **música e livros**, e raramente passo um dia sem um dos dois.',
+    'about.p4': 'Agora busco **um time internacional** onde eu possa continuar crescendo e gerar impacto real.',
     'about.photoAlt': 'Foto de Eduardo Pisoni',
     'about.journey': 'Trajetória',
+    'about.more': 'Saiba mais',
     'about.present': 'Atual',
 
     'skills.title': 'Habilidades',

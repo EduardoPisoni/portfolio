@@ -22,7 +22,7 @@ export const profile = {
 export const stats: { value: string; label: Localized }[] = [
   { value: `${yearsOfExperience}+`, label: { en: 'years building for the web', 'pt-br': 'anos criando para a web' } },
   { value: '5', label: { en: 'microservices led on AWS', 'pt-br': 'microsserviços liderados na AWS' } },
-  { value: '8', label: { en: 'partner integrations', 'pt-br': 'integrações com parceiros' } },
+  { value: '10+', label: { en: 'partner integrations', 'pt-br': 'integrações com parceiros' } },
 ];
 
 export const skillGroups: { title: Localized; items: string[] }[] = [
@@ -32,7 +32,7 @@ export const skillGroups: { title: Localized; items: string[] }[] = [
   },
   {
     title: { en: 'UX, accessibility & performance', 'pt-br': 'UX, acessibilidade e performance' },
-    items: ['Web accessibility', 'Responsive design', 'Performance', 'SEO', 'Figma', 'Design to code'],
+    items: ['Web accessibility', 'SEO', 'Responsive design', 'Performance', 'Figma', 'Design to code'],
   },
   {
     title: { en: 'Backend & APIs', 'pt-br': 'Backend e APIs' },
@@ -63,19 +63,32 @@ export const coreSkills = new Set([
   'CSS3',
   'Web accessibility',
   'SEO',
+  'Responsive design',
   'Node.js',
   'REST APIs',
   'Microservices',
   'AWS',
   'Git',
+  'CI/CD',
+  'Jest',
+  'Code review',
+  'Scrum',
 ]);
 
 /** Em `text`, trechos entre **asteriscos duplos** aparecem em negrito. */
-export const journey: { period: Localized; role: Localized; place: string; text: Localized }[] = [
+export const journey: {
+  period: Localized;
+  role: Localized;
+  place: string;
+  text: Localized;
+  /** Mostra o botão "Saiba mais", que leva a esta empresa na página do currículo. */
+  cvLink?: boolean;
+}[] = [
   {
     period: { en: '2020 — Present', 'pt-br': '2020 — Atual' },
     role: { en: 'Senior Full Stack Developer', 'pt-br': 'Desenvolvedor Full Stack Sênior' },
     place: 'Lighthouse',
+    cvLink: true,
     text: {
       en: 'Leading **insurance sales integrations** and a **team of 3 developers**; previously built **Angular** websites and systems for credit card and loan products.',
       'pt-br':

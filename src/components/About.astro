@@ -1,5 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Icon from './Icon.astro';
+import { jobAnchor } from '../data/resume';
 import SectionHeading from './SectionHeading.astro';
 import photo from '../assets/eu.png';
 import { journey } from '../data/profile';
@@ -18,15 +21,19 @@ const t = useTranslations(lang);
       <p data-reveal set:html={rich(t('about.p1'))} />
       <p data-reveal set:html={rich(t('about.p2'))} />
       <p data-reveal set:html={rich(t('about.p3'))} />
+      <!-- Objetivo profissional em destaque. -->
+      <p data-reveal class="border-l-2 border-accent pl-4 font-medium text-fg [&_strong]:text-accent" set:html={rich(t('about.p4'))} />
     </div>
 
-    <div data-reveal class="group relative mx-auto h-fit w-full max-w-xs self-start lg:mx-0 lg:mt-2">
+    <!-- Efeito magnético em camadas: a foto segue o mouse e a moldura vai para o lado oposto. -->
+    <div data-reveal data-magnetic-group class="group relative mx-auto h-fit w-full max-w-xs self-start lg:mx-0 lg:mt-2">
       <div
+        data-magnetic-layer="-0.06"
         class="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-accent transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
         aria-hidden="true"
       >
       </div>
-      <div class="relative aspect-square overflow-hidden rounded-2xl bg-surface-2">
+      <div data-magnetic-layer="0.1" class="relative aspect-square overflow-hidden rounded-2xl bg-surface-2">
         <Image
           src={photo}
           alt={t('about.photoAlt')}
@@ -61,6 +68,16 @@ const t = useTranslations(lang);
             {j.role[lang]} <span class="text-accent"><span aria-hidden="true">·</span> {j.place}</span>
           </p>
           <p class="mt-2 max-w-2xl text-muted" set:html={rich(j.text[lang])} />
+          {j.cvLink && (
+            <a
+              href={`${getRelativeLocaleUrl(lang, 'cv')}#${jobAnchor(j.place)}`}
+              class="group/more mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-fg"
+            >
+              {t('about.more')}
+              <span class="sr-only">: {j.place}</span>
+              <Icon name="arrow" class="size-4 transition-transform group-hover/more:translate-x-1" />
+            </a>
+          )}
         </li>
       ))
     }

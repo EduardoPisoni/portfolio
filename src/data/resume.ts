@@ -13,6 +13,10 @@ export const resumeSummary: Localized = {
     'Engenheiro de software sênior com **mais de {years} anos** criando aplicações web com **TypeScript, React e Next.js**, com forte foco em arquitetura frontend, experiência do usuário e acessibilidade. Ajudou a planejar e implementar uma **arquitetura de micro-frontends na AWS** e lidera o desenvolvimento de integrações de venda de seguros voltadas ao cliente, que conectam front-ends a serviços backend e APIs de parceiros lidando com dados sensíveis.\n\nExperiência full stack (Node.js, microsserviços, AWS) que facilita integrações de APIs e a colaboração entre times. **Lidera um time de 3 desenvolvedores**, com mentoria por meio de code reviews e alinhamento técnico. Usa um fluxo de trabalho com IA e cria skills de IA personalizadas para tarefas recorrentes. Trabalha bem com **fusos horários das Américas e da Europa**.',
 };
 
+/** Âncora da experiência na página /cv (ex.: "Pináculo" → "exp-pinaculo"). */
+export const jobAnchor = (company: string) =>
+  'exp-' + company.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 type Role = { title: Localized; period: Localized };
 type Project = { name: Localized; period: Localized; bullets: Localized[] };
 
@@ -44,8 +48,8 @@ export const experience: Job[] = [
         period: { en: '2023 — Present', 'pt-br': '2023 — Atual' },
         bullets: [
           {
-            en: 'Lead the development and maintenance of **5 microservices** and their front-ends on AWS, powering insurance sales integrations with **8 partner companies**.',
-            'pt-br': 'Lidero o desenvolvimento e a manutenção de **5 microsserviços** e seus front-ends na AWS, que sustentam integrações de venda de seguros com **8 empresas parceiras**.',
+            en: 'Lead the development and maintenance of **5 microservices** and their front-ends on AWS, powering insurance sales integrations with **10+ partner companies**.',
+            'pt-br': 'Lidero o desenvolvimento e a manutenção de **5 microsserviços** e seus front-ends na AWS, que sustentam integrações de venda de seguros com **mais de 10 empresas parceiras**.',
           },
           {
             en: 'Build customer-facing interfaces that integrate with backend APIs and partner services, handling sensitive customer and policy data.',
