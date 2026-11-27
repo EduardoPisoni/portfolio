@@ -84,7 +84,7 @@ export default function ContactForm({ labels, lang }: { labels: Labels; lang: st
         </div>
       </div>
       <div className="relative">
-        <textarea id="cf-message" name="message" required rows={6} placeholder=" " maxLength={5000} className={`${inputClass} resize-y`} />
+        <textarea id="cf-message" name="message" required rows={6} placeholder=" " maxLength={5000} className={`${inputClass} min-h-60 resize-y`} />
         <label htmlFor="cf-message" className={labelClass}>
           {labels.message}
         </label>
