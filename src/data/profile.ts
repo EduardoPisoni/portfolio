@@ -12,8 +12,6 @@ export const profile = {
   email: 'eduardohenriquepisoni@gmail.com',
   linkedin: 'https://www.linkedin.com/in/eduardo-pisoni',
   github: 'https://github.com/EduardoPisoni',
-  whatsapp: 'https://wa.me/5551997382073',
-  whatsappLabel: '+55 51 99738-2073',
   cv: '/cv/Eduardo-Pisoni-Frontend-CV.pdf',
   /** Mostra a faixa amarela de "site em construção" no topo. Mude para false quando o site estiver pronto. */
   underConstruction: false,

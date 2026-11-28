@@ -96,7 +96,7 @@ export default function ContactForm({ labels, lang }: { labels: Labels; lang: st
           disabled={status === 'sending'}
           whileHover={reduce ? undefined : { scale: 1.03 }}
           whileTap={reduce ? undefined : { scale: 0.97 }}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-bg disabled:cursor-wait disabled:opacity-70"
+          className="order-last ml-auto inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-bg disabled:cursor-wait disabled:opacity-70"
         >
           {status === 'sending' && (
             <span className="size-4 animate-spin rounded-full border-2 border-bg/30 border-t-bg" aria-hidden="true" />
