@@ -42,6 +42,16 @@
     color: var(--color-fg);
   }
 
+  /*
+   * Em elementos com fundo verde (botões `bg-accent text-bg`), a seleção padrão ficaria verde
+   * sobre verde. Ali ela é invertida: fundo escuro e texto verde.
+   */
+  .bg-accent.text-bg::selection,
+  .bg-accent.text-bg *::selection {
+    background: var(--color-bg);
+    color: var(--color-accent);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;

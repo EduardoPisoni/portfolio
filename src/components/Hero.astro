@@ -19,15 +19,16 @@ const t = useTranslations(lang);
   </div>
 
   <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-    <p data-hero class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs text-muted sm:text-sm">
+    <a href="#contact" data-hero class="status-pill mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs text-muted sm:text-sm">
       <span class="relative flex size-2" aria-hidden="true">
         <!-- Duas ondas defasadas para o pulso de "disponível" ter mais presença. -->
         <span class="status-wave absolute inline-flex size-full rounded-full bg-accent"></span>
         <span class="status-wave absolute inline-flex size-full rounded-full bg-accent"></span>
-        <span class="relative inline-flex size-2 rounded-full bg-accent shadow-[0_0_8px_1px] shadow-accent/70"></span>
+        <span class="status-dot relative inline-flex size-2 rounded-full bg-accent shadow-[0_0_8px_1px] shadow-accent/70"></span>
       </span>
       {t('hero.status')}
-    </p>
+      <span class="sr-only"> · {t('hero.contact')}</span>
+    </a>
 
     <p data-hero class="font-mono text-sm text-accent sm:text-base">{t('hero.greeting')}</p>
     <h1 data-hero class="mt-3 text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
@@ -113,10 +114,90 @@ const t = useTranslations(lang);
       opacity: 0;
     }
   }
+  /* Hover da pill: fica verde sólida e um anel pulsa para fora. A bolinha escurece para não sumir no verde. */
+  .status-pill {
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    transition:
+      background-color 0.6s var(--ease-smooth),
+      border-color 0.6s var(--ease-smooth),
+      color 0.6s var(--ease-smooth);
+  }
+  .status-pill .status-dot,
+  .status-pill .status-wave {
+    transition:
+      background-color 0.6s var(--ease-smooth),
+      box-shadow 0.6s var(--ease-smooth);
+  }
+  /*
+   * O anel pulsa o tempo todo numa camada invisível; o hover só faz o fade dela.
+   * Assim ele não "liga" nem "corta" de repente quando o mouse entra ou sai.
+   */
+  .status-pill::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-smooth);
+    animation: pill-pulse 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  /* O mesmo estado vale para o foco pelo teclado, já que a pill é um link para o formulário. */
+  .status-pill:focus-visible {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .status-pill:focus-visible::after {
+    opacity: 1;
+  }
+  .status-pill:focus-visible .status-dot,
+  .status-pill:focus-visible .status-wave {
+    background-color: var(--color-bg);
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .status-pill:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+    .status-pill:hover::after {
+      opacity: 1;
+    }
+    .status-pill:hover .status-dot,
+    .status-pill:hover .status-wave {
+      background-color: var(--color-bg);
+      box-shadow: none;
+    }
+  }
+  /*
+   * Seleção de texto com a pill verde: a seleção global (verde translúcido + texto claro)
+   * ficaria verde sobre verde. Aqui ela é invertida: fundo escuro e texto verde.
+   */
+  .status-pill:hover::selection,
+  .status-pill:focus-visible::selection {
+    background: var(--color-bg);
+    color: var(--color-accent);
+  }
+
+  @keyframes pill-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .status-wave {
       animation: none;
       opacity: 0;
+    }
+    .status-pill::after {
+      animation: none;
     }
   }
 </style>
