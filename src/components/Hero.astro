@@ -9,7 +9,8 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
-<section id="top" class="relative flex min-h-dvh items-center pt-(--header-h)">
+<!-- overflow-x-clip: a mancha de luz (size-144) é mais larga que telas de celular e criava scroll horizontal. -->
+<section id="top" class="relative flex min-h-dvh items-center overflow-x-clip pt-(--header-h)">
   <div class="grid-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <div
     class="pointer-events-none absolute top-1/4 left-1/2 -z-10 size-144 -translate-x-1/2 rounded-full bg-accent-2/10 blur-3xl"
