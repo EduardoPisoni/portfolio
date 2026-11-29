@@ -72,6 +72,11 @@ export const ui = {
     'projects.code': 'Source code',
     'projects.placeholder': 'Placeholder',
     'projects.screenshot': 'Screenshot of',
+    'projects.lighthouse': 'Lighthouse scores',
+    'projects.lh.performance': 'Performance',
+    'projects.lh.accessibility': 'Accessibility',
+    'projects.lh.bestPractices': 'Best practices',
+    'projects.lh.seo': 'SEO',
 
     'contact.title': "Let's work together",
     'contact.intro':
@@ -153,6 +158,11 @@ export const ui = {
     'projects.code': 'Código-fonte',
     'projects.placeholder': 'Exemplo',
     'projects.screenshot': 'Captura de tela do projeto',
+    'projects.lighthouse': 'Notas no Lighthouse',
+    'projects.lh.performance': 'Performance',
+    'projects.lh.accessibility': 'Acessibilidade',
+    'projects.lh.bestPractices': 'Boas práticas',
+    'projects.lh.seo': 'SEO',
 
     'contact.title': 'Vamos trabalhar juntos',
     'contact.intro':

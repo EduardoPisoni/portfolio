@@ -123,6 +123,8 @@ export type Project = {
   repo?: string;
   /** Print do projeto em 16:9 (ideal 1600 × 900), salvo em src/assets/projects/. */
   image?: ImageMetadata;
+  /** Notas do Lighthouse (0–100), mostradas como anéis no card. */
+  lighthouse?: { performance: number; accessibility: number; bestPractices: number; seo: number };
   /** Esconde o card do site sem apagar os dados. */
   hidden?: boolean;
   /** Marca o card como conteúdo de exemplo até os projetos reais serem adicionados. */
@@ -133,13 +135,14 @@ export const projects: Project[] = [
   {
     title: 'Blocomax',
     description: {
-      en: 'Corporate website for a **construction company**, showcasing completed projects and turning visitors into **quote requests**, with SEO built in. Built solo from scratch with Claude Code, scoring **100 in Lighthouse accessibility and best practices**.',
-      'pt-br': 'Site institucional para uma **empresa de construção**, com a vitrine de obras concluídas e contatos para **pedidos de orçamento**, já otimizado para SEO. Desenvolvido sozinho do zero com o Claude Code, com **nota 100 em acessibilidade e boas práticas no Lighthouse**.',
+      en: 'Corporate website for a **construction company**, showcasing completed projects and turning visitors into **quote requests**. Built solo from scratch with Claude Code.',
+      'pt-br': 'Site institucional para uma **empresa de construção**, com a vitrine de obras concluídas e contatos para **pedidos de orçamento**. Desenvolvido sozinho do zero com o Claude Code.',
     },
     stack: ['Astro', 'Vue', 'TypeScript', 'Firebase Hosting'],
     live: 'https://blocomax-institucional.web.app/',
     repo: 'https://github.com/EduardoPisoni/blocomax-institucional',
     image: blocomaxImg,
+    lighthouse: { performance: 98, accessibility: 100, bestPractices: 100, seo: 100 },
   },
   {
     title: { en: 'Librarian Consultant', 'pt-br': 'Bibliotecária Consultora' },
@@ -152,6 +155,7 @@ export const projects: Project[] = [
     live: 'https://bibli-app.vercel.app/',
     repo: 'https://github.com/EduardoPisoni/bibli-app',
     image: bibliImg,
+    lighthouse: { performance: 98, accessibility: 100, bestPractices: 100, seo: 100 },
   },
   {
     title: 'strcomments',
