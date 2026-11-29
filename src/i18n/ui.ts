@@ -111,7 +111,7 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.lang': 'Idioma',
 
-    'hero.greeting': 'Olá, eu sou',
+    'hero.greeting': 'Oi, eu sou',
     'hero.role': 'Engenheiro de Software Sênior · Frontend',
     'hero.tagline':
       'Crio interfaces web **rápidas, acessíveis** e bem acabadas com **React, Next.js e TypeScript**, com **mais de {years} anos** de experiência full stack.',
