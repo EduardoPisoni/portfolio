@@ -32,7 +32,10 @@ const t = useTranslations(lang);
 
     <p data-hero class="font-mono text-sm text-accent sm:text-base">{t('hero.greeting')}</p>
     <h1 data-hero class="mt-3 text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
-      {profile.name}<span class="text-accent">.</span>
+      {profile.name}<span
+        class="hero-caret ml-[0.06em] inline-block h-[0.85em] w-[0.08em] translate-y-[0.08em] rounded-[1px] bg-accent"
+        aria-hidden="true"
+      ></span>
     </h1>
     <p data-hero class="mt-4 text-2xl font-semibold tracking-tight text-muted sm:text-4xl lg:text-5xl">
       <span class="text-gradient">{t('hero.role')}</span>
@@ -182,6 +185,16 @@ const t = useTranslations(lang);
     color: var(--color-accent);
   }
 
+  /* Cursor de digitação depois do nome: pisca como num editor (no mesmo ritmo do cursor do logo). */
+  .hero-caret {
+    animation: hero-caret 1s step-end infinite;
+  }
+  @keyframes hero-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
   @keyframes pill-pulse {
     0% {
       box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 60%, transparent);
@@ -196,7 +209,8 @@ const t = useTranslations(lang);
       animation: none;
       opacity: 0;
     }
-    .status-pill::after {
+    .status-pill::after,
+    .hero-caret {
       animation: none;
     }
   }
