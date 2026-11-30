@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLang, languages, useTranslations } from '../i18n/ui';
 
@@ -141,5 +143,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         );
       }
     </script>
+
+    <!-- Vercel: visitas (Web Analytics) e métricas reais de desempenho (Speed Insights). Só coletam no deploy da Vercel. -->
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
