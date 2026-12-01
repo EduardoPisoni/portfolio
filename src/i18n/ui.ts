@@ -45,7 +45,8 @@ export const ui = {
     'cv.education': 'Education',
     'cv.courses': 'Courses & certifications',
     'cv.languages': 'Languages',
-    'cv.location': 'Novo Hamburgo, Brazil · Remote · Contractor (B2B) or via EOR · UTC-3, overlapping with US and EU time zones',
+    'cv.location': 'Novo Hamburgo, Brazil',
+    'cv.workMode': '**Remote** ·Contractor (B2B) or via EOR · UTC-3, overlapping with US and EU time zones',
 
     'about.title': 'About me',
     'about.p1':
@@ -131,7 +132,8 @@ export const ui = {
     'cv.education': 'Formação',
     'cv.courses': 'Cursos e certificações',
     'cv.languages': 'Idiomas',
-    'cv.location': 'Novo Hamburgo, Brasil · Remoto · Contractor (B2B) ou via EOR · UTC-3, com horário compatível com EUA e Europa',
+    'cv.location': 'Novo Hamburgo, Brasil',
+    'cv.workMode': '**Remoto** ·PJ ou via EOR (Employer of Record) · UTC-3, com horário compatível com EUA e Europa',
 
     'about.title': 'Sobre mim',
     'about.p1':
@@ -166,7 +168,7 @@ export const ui = {
 
     'contact.title': 'Vamos trabalhar juntos',
     'contact.intro':
-      'Estou aberto a **oportunidades remotas com times internacionais**, como **contractor (B2B) ou via EOR**. Me mande uma mensagem e respondo **em até 24 horas**.',
+      'Estou aberto a **oportunidades remotas com times internacionais**, como **PJ ou via EOR (Employer of Record)**. Me mande uma mensagem e respondo **em até 24 horas**.',
     'contact.name': 'Nome',
     'contact.email': 'E-mail',
     'contact.message': 'Mensagem',

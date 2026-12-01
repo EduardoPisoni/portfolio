@@ -54,9 +54,13 @@ const sectionTitle = 'mb-6 flex items-center gap-3 font-mono text-sm tracking-wi
       <header class="border-b border-line pb-8">
         <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">{profile.fullName}</h1>
         <p class="mt-2 text-lg font-semibold sm:text-2xl"><span class="text-gradient">{t('hero.role')}</span></p>
-        <p class="mt-4 inline-flex items-center gap-2 text-sm text-muted">
+        <p class="mt-4 flex items-center gap-2 text-sm text-muted">
           <Icon name="pin" class="size-4 shrink-0" />
           {t('cv.location')}
+        </p>
+        <p class="mt-1.5 flex items-start gap-2 text-sm text-muted">
+          <Icon name="briefcase" class="mt-0.5 size-4 shrink-0" />
+          <span set:html={rich(t('cv.workMode'))} />
         </p>
         <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {
