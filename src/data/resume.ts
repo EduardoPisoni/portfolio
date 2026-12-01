@@ -129,11 +129,11 @@ export const education: { title: Localized; school: string; period: Localized }[
 ];
 
 export const courses: { title: Localized; issuer?: string; year?: Localized }[] = [
+  { title: { en: 'Software Engineering track (9 courses)', 'pt-br': 'Formação Engenharia de Software (9 cursos)' }, issuer: 'Alura', year: { en: '2026', 'pt-br': '2026' } },
+  { title: { en: 'Foundations of Project Management', 'pt-br': 'Foundations of Project Management' }, issuer: 'Google / Coursera', year: { en: '2026', 'pt-br': '2026' } },
   { title: { en: "Microfrontends with React: A Complete Developer's Guide", 'pt-br': "Microfrontends with React: A Complete Developer's Guide" }, issuer: 'Udemy', year: { en: '2025', 'pt-br': '2025' } },
   { title: { en: 'Front-end and UX/UI (4 courses) and Web Accessibility (5 courses)', 'pt-br': 'Front-end e UX/UI (4 cursos) e Acessibilidade Web (5 cursos)' } },
   { title: { en: 'Microservices: Design Patterns', 'pt-br': 'Microsserviços: Padrões de Projeto' }, issuer: 'Alura', year: { en: '2024', 'pt-br': '2024' } },
-  { title: { en: 'Foundations of Project Management', 'pt-br': 'Foundations of Project Management' }, issuer: 'Google / Coursera', year: { en: '2026', 'pt-br': '2026' } },
-  { title: { en: 'Software Engineering track (9 courses)', 'pt-br': 'Formação Engenharia de Software (9 cursos)' }, issuer: 'Alura', year: { en: 'in progress', 'pt-br': 'em andamento' } },
 ];
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [
