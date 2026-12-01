@@ -19,7 +19,7 @@ export const profile = {
 
 export const stats: { value: string; label: Localized }[] = [
   { value: `${yearsOfExperience}+`, label: { en: 'years building for the web', 'pt-br': 'anos criando para a web' } },
-  { value: '5', label: { en: 'microservices led on AWS', 'pt-br': 'microsserviços liderados na AWS' } },
+  { value: '12+', label: { en: 'microservices and APIs', 'pt-br': 'microsserviços e APIs' } },
   { value: '10+', label: { en: 'partner integrations', 'pt-br': 'integrações com parceiros' } },
 ];
 
