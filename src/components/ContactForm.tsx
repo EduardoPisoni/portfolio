@@ -17,6 +17,15 @@ type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+declare global {
+  interface Window {
+    umami?: { track: (event: string, data?: Record<string, string | number>) => void };
+  }
+}
+
+/** Registra um evento no Umami, se o script estiver carregado (só em produção). */
+const track = (event: string, data?: Record<string, string | number>) => window.umami?.track(event, data);
+
 const inputClass =
   'peer w-full rounded-xl border border-line bg-bg/60 px-4 pt-6 pb-2 text-fg outline-none transition-colors placeholder-transparent focus:border-accent focus-visible:outline-none';
 const labelClass =
@@ -46,9 +55,11 @@ export default function ContactForm({ labels, lang }: { labels: Labels; lang: st
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus('success');
+      track('contact-form-sent', { lang });
       form.reset();
     } catch {
       setStatus('error');
+      track('contact-form-error', { lang });
     }
   };
 
