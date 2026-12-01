@@ -10,9 +10,9 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'meta.title': 'Eduardo Pisoni · Senior Frontend Engineer',
+    'meta.title': 'Eduardo Pisoni · Senior Full Stack Engineer',
     'meta.description':
-      'Senior software engineer with {years}+ years building web applications with React, Next.js and TypeScript. Open to remote work.',
+      'Senior full stack engineer with {years}+ years building web applications with React, Next.js, TypeScript and Node.js on AWS, with a focus on frontend. Open to remote work.',
 
     'nav.about': 'About',
     'nav.skills': 'Skills',
@@ -26,16 +26,16 @@ export const ui = {
     'nav.lang': 'Language',
 
     'hero.greeting': "Hi, I'm",
-    'hero.role': 'Senior Software Engineer · Frontend',
+    'hero.role': 'Senior Full Stack Engineer · Frontend focus',
     'hero.tagline':
-      'I build **fast, accessible** and well-crafted web interfaces with **React, Next.js and TypeScript**, backed by **{years}+ years** of full stack experience.',
+      'I build **fast, accessible** web interfaces with **React, Next.js and TypeScript**, and the **Node.js APIs on AWS** behind them, backed by **{years}+ years** of experience.',
     'hero.status': 'Open to remote work · UTC-3',
     'hero.contact': 'Contact me',
     'hero.cv': 'View CV',
 
     'cv.metaTitle': 'Resume · Eduardo Pisoni',
     'cv.metaDescription':
-      'Resume of Eduardo Pisoni, senior software engineer focused on frontend with React, Next.js and TypeScript.',
+      'Resume of Eduardo Pisoni, senior full stack engineer focused on frontend, working with React, Next.js, TypeScript, Node.js and AWS.',
     'cv.back': 'Back to portfolio',
     'cv.download': 'Download PDF',
     'cv.downloadNote': 'PDF version in English',
@@ -45,13 +45,13 @@ export const ui = {
     'cv.education': 'Education',
     'cv.courses': 'Courses & certifications',
     'cv.languages': 'Languages',
-    'cv.location': 'Novo Hamburgo, Brazil · Open to remote work (UTC-3)',
+    'cv.location': 'Novo Hamburgo, Brazil · Remote · Contractor (B2B) or via EOR · UTC-3, overlapping with US and EU time zones',
 
     'about.title': 'About me',
     'about.p1':
       "I'm a developer from southern Brazil who fell in love with the web while studying IT in high school. Since then I've spent **{years}+ years turning ideas into products people actually use**: from small business websites to insurance platforms that serve thousands of customers.",
     'about.p2':
-      'Today I **lead a team of three developers**, helping shape a **micro-frontend and microservices architecture on AWS** and building the interfaces and **REST APIs** that connect customers to **10+ insurance partners**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
+      'Today I **lead a team of three developers**, helping shape a **micro-frontend and microservices architecture on AWS** and building the interfaces and **REST APIs** that connect customers to **10+ insurance partners**, processing thousands of transactions a day. We cut new-partner onboarding from **about 2 months to 1–2 weeks**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
     'about.p3':
       "Outside of work, I'm studying Software Engineering and always experimenting with new tools, including **AI-assisted workflows**. I'm also passionate about **music and books**, and there's rarely a day without either.",
     'about.p4': "I'm now looking for **an international team** where I can keep growing and make a real impact.",
@@ -80,7 +80,7 @@ export const ui = {
 
     'contact.title': "Let's work together",
     'contact.intro':
-      "I'm open to **remote opportunities with international teams**. Send me a message and I'll get back to you **within 24 hours**.",
+      "I'm open to **remote opportunities with international teams**, as a **contractor (B2B) or via EOR**. Send me a message and I'll get back to you **within 24 hours**.",
     'contact.name': 'Name',
     'contact.email': 'Email',
     'contact.message': 'Message',
@@ -96,9 +96,9 @@ export const ui = {
     'footer.top': 'Back to top',
   },
   'pt-br': {
-    'meta.title': 'Eduardo Pisoni · Engenheiro Frontend Sênior',
+    'meta.title': 'Eduardo Pisoni · Engenheiro Full Stack Sênior',
     'meta.description':
-      'Engenheiro de software sênior com mais de {years} anos criando aplicações web com React, Next.js e TypeScript. Disponível para trabalho remoto.',
+      'Engenheiro full stack sênior com mais de {years} anos criando aplicações web com React, Next.js, TypeScript e Node.js na AWS, com foco em frontend. Disponível para trabalho remoto.',
 
     'nav.about': 'Sobre',
     'nav.skills': 'Habilidades',
@@ -112,16 +112,16 @@ export const ui = {
     'nav.lang': 'Idioma',
 
     'hero.greeting': 'Oi, eu sou',
-    'hero.role': 'Engenheiro de Software Sênior · Frontend',
+    'hero.role': 'Engenheiro Full Stack Sênior · Foco em frontend',
     'hero.tagline':
-      'Crio interfaces web **rápidas, acessíveis** e bem acabadas com **React, Next.js e TypeScript**, com **mais de {years} anos** de experiência full stack.',
+      'Crio interfaces web **rápidas e acessíveis** com **React, Next.js e TypeScript**, e as **APIs em Node.js na AWS** por trás delas, com **mais de {years} anos** de experiência.',
     'hero.status': 'Disponível para trabalho remoto · UTC-3',
     'hero.contact': 'Fale comigo',
     'hero.cv': 'Ver currículo',
 
     'cv.metaTitle': 'Currículo · Eduardo Pisoni',
     'cv.metaDescription':
-      'Currículo de Eduardo Pisoni, engenheiro de software sênior com foco em frontend com React, Next.js e TypeScript.',
+      'Currículo de Eduardo Pisoni, engenheiro full stack sênior com foco em frontend, que trabalha com React, Next.js, TypeScript, Node.js e AWS.',
     'cv.back': 'Voltar ao portfólio',
     'cv.download': 'Baixar PDF',
     'cv.downloadNote': 'Versão em PDF em inglês',
@@ -131,13 +131,13 @@ export const ui = {
     'cv.education': 'Formação',
     'cv.courses': 'Cursos e certificações',
     'cv.languages': 'Idiomas',
-    'cv.location': 'Novo Hamburgo, Brasil · Disponível para trabalho remoto (UTC-3)',
+    'cv.location': 'Novo Hamburgo, Brasil · Remoto · Contractor (B2B) ou via EOR · UTC-3, com horário compatível com EUA e Europa',
 
     'about.title': 'Sobre mim',
     'about.p1':
       'Sou um desenvolvedor do sul do Brasil que se apaixonou pela web durante o curso técnico de informática. Desde então, passei **mais de {years} anos transformando ideias em produtos que as pessoas realmente usam**: de sites para pequenas empresas a plataformas de seguros que atendem milhares de clientes.',
     'about.p2':
-      'Hoje **lidero um time de três desenvolvedores**, ajudando a construir uma **arquitetura de micro-frontends e microsserviços na AWS** e desenvolvendo as interfaces e as **APIs REST** que conectam clientes a **mais de 10 parceiros de seguros**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
+      'Hoje **lidero um time de três desenvolvedores**, ajudando a construir uma **arquitetura de micro-frontends e microsserviços na AWS** e desenvolvendo as interfaces e as **APIs REST** que conectam clientes a **mais de 10 parceiros de seguros**, processando milhares de transações por dia. Reduzimos a entrada de um novo parceiro de **cerca de 2 meses para 1 a 2 semanas**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
     'about.p3':
       'Fora do trabalho, curso Engenharia de Software e estou sempre testando ferramentas novas, incluindo **fluxos de trabalho com IA**. Também sou apaixonado por **música e livros**, e raramente passo um dia sem um dos dois.',
     'about.p4': 'Agora busco **um time internacional** onde eu possa continuar crescendo e gerar impacto real.',
@@ -166,7 +166,7 @@ export const ui = {
 
     'contact.title': 'Vamos trabalhar juntos',
     'contact.intro':
-      'Estou aberto a **oportunidades remotas com times internacionais**. Me mande uma mensagem e respondo **em até 24 horas**.',
+      'Estou aberto a **oportunidades remotas com times internacionais**, como **contractor (B2B) ou via EOR**. Me mande uma mensagem e respondo **em até 24 horas**.',
     'contact.name': 'Nome',
     'contact.email': 'E-mail',
     'contact.message': 'Mensagem',

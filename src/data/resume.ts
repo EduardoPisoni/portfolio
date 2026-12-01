@@ -8,9 +8,9 @@ type Localized = Record<Lang, string>;
  */
 
 export const resumeSummary: Localized = {
-  en: 'Senior software engineer with **{years}+ years** building web applications with **TypeScript, React and Next.js**, with a strong focus on frontend architecture, user experience and accessibility. Helped plan and implement a **micro-frontend architecture on AWS** and leads the development of customer-facing insurance sales integrations that connect front-ends to backend services and partner APIs while handling sensitive customer data.\n\nFull stack background (Node.js, microservices, AWS) that makes API integration and cross-team collaboration smooth. **Leads a team of 3 developers**, mentoring through code reviews and technical alignment. Uses an AI-assisted workflow and builds custom AI skills for recurring tasks. Works comfortably with **American and European time zones**.',
+  en: 'Senior full stack engineer with **{years}+ years** building web platforms in **TypeScript, React/Next.js and Node.js on AWS**, with a strong focus on the frontend. **Leads a team of 3** delivering insurance sales integrations that process **thousands of transactions daily across 10+ partner companies**, and cut new-partner onboarding from **about 2 months to 1–2 weeks**.\n\nHelped design a **micro-frontend and microservices architecture**, works directly with external stakeholders, and uses an AI-assisted workflow (Claude Code) with custom skills to standardize recurring tasks. Available as a **contractor (B2B) or via EOR**; comfortable working with **US and EU time zones**.',
   'pt-br':
-    'Engenheiro de software sênior com **mais de {years} anos** criando aplicações web com **TypeScript, React e Next.js**, com forte foco em arquitetura frontend, experiência do usuário e acessibilidade. Ajudou a planejar e implementar uma **arquitetura de micro-frontends na AWS** e lidera o desenvolvimento de integrações de venda de seguros voltadas ao cliente, que conectam front-ends a serviços backend e APIs de parceiros lidando com dados sensíveis.\n\nExperiência full stack (Node.js, microsserviços, AWS) que facilita integrações de APIs e a colaboração entre times. **Lidera um time de 3 desenvolvedores**, com mentoria por meio de code reviews e alinhamento técnico. Usa um fluxo de trabalho com IA e cria skills de IA personalizadas para tarefas recorrentes. Trabalha bem com **fusos horários das Américas e da Europa**.',
+    'Engenheiro full stack sênior com **mais de {years} anos** criando plataformas web com **TypeScript, React/Next.js e Node.js na AWS**, com forte foco em frontend. **Lidera um time de 3 pessoas** nas integrações de venda de seguros, que processam **milhares de transações por dia com mais de 10 empresas parceiras**, e reduziu a entrada de um novo parceiro de **cerca de 2 meses para 1 a 2 semanas**.\n\nAjudou a projetar uma **arquitetura de micro-frontends e microsserviços**, trabalha diretamente com stakeholders externos e usa um fluxo de trabalho com IA (Claude Code) com skills personalizadas para padronizar tarefas recorrentes. Disponível como **contractor (B2B) ou via EOR**; trabalha bem com **fusos horários dos EUA e da Europa**.',
 };
 
 /** Âncora da experiência na página /cv (ex.: "Pináculo" → "exp-pinaculo"). */
@@ -34,13 +34,12 @@ export const experience: Job[] = [
     company: 'Lighthouse',
     location: 'Porto Alegre, Brazil',
     roles: [
-      { title: { en: 'Senior Full Stack Web Developer', 'pt-br': 'Desenvolvedor Web Full Stack Sênior' }, period: { en: '2026 — Present', 'pt-br': '2026 — Atual' } },
-      { title: { en: 'Full Stack Web Developer', 'pt-br': 'Desenvolvedor Web Full Stack' }, period: { en: 'Sep 2020 — 2026', 'pt-br': 'set 2020 — 2026' } },
+      { title: { en: 'Senior Full Stack Engineer', 'pt-br': 'Engenheiro Full Stack Sênior' }, period: { en: '2026 — Present', 'pt-br': '2026 — Atual' } },
+      { title: { en: 'Full Stack Engineer', 'pt-br': 'Engenheiro Full Stack' }, period: { en: 'Sep 2020 — 2026', 'pt-br': 'set 2020 — 2026' } },
     ],
     description: {
-      en: 'Software development for financial services and insurance products. Helped plan and implement a micro-frontend architecture (React, Next.js) with Node.js/TypeScript microservices on AWS.',
-      'pt-br':
-        'Desenvolvimento de software para serviços financeiros e seguros. Ajudei a planejar e implementar uma arquitetura de micro-frontends (React, Next.js) com microsserviços em Node.js/TypeScript na AWS.',
+      en: 'Software development for financial services and insurance products.',
+      'pt-br': 'Desenvolvimento de software para serviços financeiros e seguros.',
     },
     projects: [
       {
@@ -48,32 +47,32 @@ export const experience: Job[] = [
         period: { en: '2023 — Present', 'pt-br': '2023 — Atual' },
         bullets: [
           {
-            en: 'Lead the development and maintenance of **5 microservices** and their front-ends on AWS, powering insurance sales integrations with **10+ partner companies**.',
-            'pt-br': 'Lidero o desenvolvimento e a manutenção de **5 microsserviços** e seus front-ends na AWS, que sustentam integrações de venda de seguros com **mais de 10 empresas parceiras**.',
+            en: 'Lead a **team of 3 engineers** building and running **5 Node.js/TypeScript microservices** and their React/Next.js front-ends on AWS, powering insurance sales integrations with **10+ partner companies**.',
+            'pt-br': 'Lidero um **time de 3 engenheiros** que desenvolve e opera **5 microsserviços em Node.js/TypeScript** e seus front-ends em React/Next.js na AWS, sustentando integrações de venda de seguros com **mais de 10 empresas parceiras**.',
           },
           {
-            en: 'Build customer-facing interfaces that integrate with backend APIs and partner services, handling sensitive customer and policy data.',
-            'pt-br': 'Desenvolvo interfaces para o cliente final integradas a APIs backend e serviços de parceiros, lidando com dados sensíveis de clientes e apólices.',
+            en: 'Cut new-partner onboarding from **~2 months to 1–2 weeks**.',
+            'pt-br': 'Reduzi a entrada de um novo parceiro de **cerca de 2 meses para 1 a 2 semanas**.',
           },
           {
-            en: 'Lead a **team of 3 developers** and the project roadmap with agile practices; mentor through code reviews, technical alignment and removing blockers.',
-            'pt-br': 'Lidero um **time de 3 desenvolvedores** e o roadmap do projeto com práticas ágeis; faço mentoria por meio de code reviews, alinhamento técnico e remoção de bloqueios.',
+            en: 'Integrations process **thousands of transactions per day** across multiple insurance products, handling sensitive customer and policy data.',
+            'pt-br': 'As integrações processam **milhares de transações por dia** em vários produtos de seguro, lidando com dados sensíveis de clientes e apólices.',
           },
           {
-            en: 'Act as the technical point of reference for partner integrations, working directly with external stakeholders on planning and support.',
-            'pt-br': 'Sou a referência técnica nas integrações com parceiros, trabalhando diretamente com stakeholders externos no planejamento e suporte.',
+            en: 'Helped plan and implement a **micro-frontend (React, Next.js) and microservices architecture on AWS**; currently driving the migration of the front-end layer to micro-frontends.',
+            'pt-br': 'Ajudei a planejar e implementar uma **arquitetura de micro-frontends (React, Next.js) e microsserviços na AWS**; hoje conduzo a migração da camada de front-end para micro-frontends.',
           },
           {
-            en: "Own the creation and evolution of the APIs' technical documentation.",
-            'pt-br': 'Sou responsável pela criação e evolução da documentação técnica das APIs.',
+            en: 'Technical point of contact for partner companies: integration planning, API documentation and production support.',
+            'pt-br': 'Sou o ponto de contato técnico das empresas parceiras: planejamento das integrações, documentação das APIs e suporte em produção.',
           },
           {
-            en: 'Use **AI-assisted development** and build custom AI skills to standardize recurring tasks across the workflow.',
-            'pt-br': 'Uso **desenvolvimento assistido por IA** e crio skills de IA personalizadas para padronizar tarefas recorrentes do fluxo de trabalho.',
+            en: 'Mentor developers through code reviews, technical alignment and unblocking; own the project roadmap with agile practices.',
+            'pt-br': 'Faço mentoria de desenvolvedores por meio de code reviews, alinhamento técnico e remoção de bloqueios; sou responsável pelo roadmap do projeto com práticas ágeis.',
           },
           {
-            en: 'Proactively propose improvement plans and new projects.',
-            'pt-br': 'Proponho de forma proativa planos de melhoria e novos projetos.',
+            en: 'Introduced an **AI-assisted workflow** (Claude Code) with custom skills to standardize recurring tasks across the team.',
+            'pt-br': 'Introduzi um **fluxo de trabalho com IA** (Claude Code) com skills personalizadas para padronizar tarefas recorrentes do time.',
           },
         ],
       },
@@ -82,20 +81,16 @@ export const experience: Job[] = [
         period: { en: '2020 — 2023', 'pt-br': '2020 — 2023' },
         bullets: [
           {
-            en: 'Built and maintained institutional websites, blogs, landing pages and management systems with **Angular**.',
-            'pt-br': 'Desenvolvi e mantive sites institucionais, blogs, landing pages e sistemas de gestão com **Angular**.',
+            en: 'Built and maintained institutional websites, landing pages and management systems with **Angular**.',
+            'pt-br': 'Desenvolvi e mantive sites institucionais, landing pages e sistemas de gestão com **Angular**.',
           },
           {
             en: "Improved **SEO** and **web accessibility** across the company's websites.",
             'pt-br': 'Melhorei o **SEO** e a **acessibilidade** dos sites da empresa.',
           },
           {
-            en: 'Contributed to product prototypes; planned activities and managed boards and sprints.',
-            'pt-br': 'Contribuí com protótipos de produto; planejei atividades e gerenciei quadros e sprints.',
-          },
-          {
-            en: 'Maintained legacy .NET applications.',
-            'pt-br': 'Mantive aplicações legadas em .NET.',
+            en: 'Contributed to product prototypes, planned activities and ran sprints; maintained legacy .NET applications.',
+            'pt-br': 'Contribuí com protótipos de produto, planejei atividades e conduzi sprints; mantive aplicações legadas em .NET.',
           },
         ],
       },
@@ -104,7 +99,7 @@ export const experience: Job[] = [
   {
     company: 'Freelance',
     location: 'Remote',
-    roles: [{ title: { en: 'Front-end Web Developer', 'pt-br': 'Desenvolvedor Web Front-end' }, period: { en: 'Mar 2020 — May 2020', 'pt-br': 'mar 2020 — mai 2020' } }],
+    roles: [{ title: { en: 'Front-end Developer', 'pt-br': 'Desenvolvedor Front-end' }, period: { en: 'Mar 2020 — May 2020', 'pt-br': 'mar 2020 — mai 2020' } }],
     bullets: [{ en: 'Translated design prototypes into web pages.', 'pt-br': 'Transformei protótipos de design em páginas web.' }],
   },
   {
@@ -113,8 +108,8 @@ export const experience: Job[] = [
     roles: [{ title: { en: 'Full Stack Web Developer', 'pt-br': 'Desenvolvedor Web Full Stack' }, period: { en: 'May 2019 — Jan 2020', 'pt-br': 'mai 2019 — jan 2020' } }],
     bullets: [
       {
-        en: 'Developed and maintained PHP web applications, a WordPress blog and a simple e-commerce site; created prototypes.',
-        'pt-br': 'Desenvolvi e mantive aplicações web em PHP, um blog em WordPress e um e-commerce simples; criei protótipos.',
+        en: 'Developed and maintained PHP web applications, a WordPress blog and an e-commerce site.',
+        'pt-br': 'Desenvolvi e mantive aplicações web em PHP, um blog em WordPress e um e-commerce.',
       },
     ],
   },

@@ -12,7 +12,7 @@ export const profile = {
   email: 'eduardohenriquepisoni@gmail.com',
   linkedin: 'https://www.linkedin.com/in/eduardo-pisoni',
   github: 'https://github.com/EduardoPisoni',
-  cv: '/cv/Eduardo-Pisoni-Frontend-CV.pdf',
+  cv: '/cv/Eduardo-Pisoni-Full-Stack-CV.pdf',
   /** Mostra a faixa amarela de "site em construção" no topo. Mude para false quando o site estiver pronto. */
   underConstruction: false,
 };
@@ -41,8 +41,8 @@ export const skillGroups: { title: Localized; items: string[] }[] = [
     items: ['AWS', 'Serverless', 'Vercel', 'Firebase', 'Docker', 'CI/CD', 'Git', 'Azure DevOps'],
   },
   {
-    title: { en: 'Quality & process', 'pt-br': 'Qualidade e processo' },
-    items: ['Jest', 'Code review', 'Clean Code', 'SOLID', 'Scrum', 'Kanban', 'AI-assisted dev'],
+    title: { en: 'Quality, process & leadership', 'pt-br': 'Qualidade, processo e liderança' },
+    items: ['Jest', 'Code review', 'Clean Code', 'SOLID', 'Scrum', 'Kanban', 'Architecture design', 'Mentoring', 'Stakeholder management', 'AI-assisted dev', 'Claude Code', 'Codex'],
   },
   {
     title: { en: 'Also worked with', 'pt-br': 'Também trabalhei com' },
@@ -84,7 +84,7 @@ export const journey: {
 }[] = [
   {
     period: { en: '2020 — Present', 'pt-br': '2020 — Atual' },
-    role: { en: 'Senior Full Stack Developer', 'pt-br': 'Desenvolvedor Full Stack Sênior' },
+    role: { en: 'Senior Full Stack Engineer', 'pt-br': 'Engenheiro Full Stack Sênior' },
     place: 'Lighthouse',
     cvLink: true,
     text: {
