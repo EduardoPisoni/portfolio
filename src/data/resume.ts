@@ -119,7 +119,7 @@ export const education: { title: Localized; school: string; period: Localized }[
   {
     title: { en: 'B.Sc. in Software Engineering', 'pt-br': 'Bacharelado em Engenharia de Software' },
     school: 'Universidade Pitágoras Unopar Anhanguera',
-    period: { en: 'In progress · expected 2030', 'pt-br': 'Em andamento · previsão 2030' },
+    period: { en: 'In progress', 'pt-br': 'Em andamento' },
   },
   {
     title: { en: 'IT Technician (integrated with high school)', 'pt-br': 'Técnico em Informática (integrado ao ensino médio)' },
