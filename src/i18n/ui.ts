@@ -54,7 +54,7 @@ export const ui = {
       'Today I **lead a team of three developers**, helping shape a **micro-frontend and microservices architecture on AWS** and building the interfaces and **REST APIs** that connect customers to **10+ insurance partners**, processing thousands of transactions a day. We cut new-partner onboarding from **about 2 months to 1–2 weeks**. I care about the details: **clear code, accessible UIs** and smooth collaboration with everyone involved.',
     'about.p3':
       "Outside of work, I'm studying Software Engineering and always experimenting with new tools, including **AI-assisted workflows**. I'm also passionate about **music and books**, and there's rarely a day without either.",
-    'about.p4': "I'm now looking for **an international team** where I can keep growing and make a real impact.",
+    'about.p4': "I'm now looking for **an international team** where I can keep growing and making an impact.",
     'about.photoAlt': 'Photo of Eduardo Pisoni',
     'about.journey': 'Journey',
     'about.more': 'Learn more',
@@ -140,7 +140,7 @@ export const ui = {
       'Hoje **lidero um time de três desenvolvedores**, ajudando a construir uma **arquitetura de micro-frontends e microsserviços na AWS** e desenvolvendo as interfaces e as **APIs REST** que conectam clientes a **mais de 10 parceiros de seguros**, processando milhares de transações por dia. Reduzimos a entrada de um novo parceiro de **cerca de 2 meses para 1 a 2 semanas**. Eu me importo com os detalhes: **código claro, interfaces acessíveis** e uma boa colaboração com todos os envolvidos.',
     'about.p3':
       'Fora do trabalho, curso Engenharia de Software e estou sempre testando ferramentas novas, incluindo **fluxos de trabalho com IA**. Também sou apaixonado por **música e livros**, e raramente passo um dia sem um dos dois.',
-    'about.p4': 'Agora busco **um time internacional** onde eu possa continuar crescendo e gerar impacto real.',
+    'about.p4': 'Agora busco **um time internacional** onde eu possa continuar crescendo e gerando impacto.',
     'about.photoAlt': 'Foto de Eduardo Pisoni',
     'about.journey': 'Trajetória',
     'about.more': 'Saiba mais',
