@@ -31,6 +31,12 @@ export default defineConfig({
     schema: {
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // ID do site no Umami Cloud (público: vai no HTML). Deixe vazio para não carregar o Umami.
+      PUBLIC_UMAMI_WEBSITE_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        default: 'e63ae3e4-a6be-4216-a1fd-eeabea6275bc',
+      }),
       CONTACT_FROM_EMAIL: envField.string({
         context: 'server',
         access: 'secret',

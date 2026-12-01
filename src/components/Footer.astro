@@ -10,11 +10,11 @@ const t = useTranslations(getLang(Astro.currentLocale));
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:px-6">
     <p>{t('footer.built')}</p>
     <div class="flex items-center gap-4">
-      <a href={profile.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" data-umami-event="contact-github" data-umami-event-place="footer" class="transition-colors hover:text-accent">
         <Icon name="github" />
         <span class="sr-only">GitHub</span>
       </a>
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-umami-event="contact-linkedin" data-umami-event-place="footer" class="transition-colors hover:text-accent">
         <Icon name="linkedin" />
         <span class="sr-only">LinkedIn</span>
       </a>

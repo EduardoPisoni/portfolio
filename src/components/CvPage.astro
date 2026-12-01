@@ -14,9 +14,9 @@ const t = useTranslations(lang);
 const fmt = (s: string) => rich(interpolate(s));
 
 const contacts = [
-  { icon: 'mail', label: profile.email, href: `mailto:${profile.email}` },
-  { icon: 'linkedin', label: 'LinkedIn', href: profile.linkedin },
-  { icon: 'github', label: 'GitHub', href: profile.github },
+  { icon: 'mail', label: profile.email, href: `mailto:${profile.email}`, event: 'contact-email' },
+  { icon: 'linkedin', label: 'LinkedIn', href: profile.linkedin, event: 'contact-linkedin' },
+  { icon: 'github', label: 'GitHub', href: profile.github, event: 'contact-github' },
 ] as const;
 
 const sectionTitle = 'mb-6 flex items-center gap-3 font-mono text-sm tracking-widest text-accent uppercase';
@@ -37,6 +37,8 @@ const sectionTitle = 'mb-6 flex items-center gap-3 font-mono text-sm tracking-wi
         <a
           href={profile.cv}
           download
+          data-umami-event="cv-download"
+          data-umami-event-lang={lang}
           data-magnetic
           class="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-bg shadow-[0_0_40px_-10px] shadow-accent transition-shadow hover:shadow-[0_0_50px_-5px] hover:shadow-accent"
         >
@@ -64,6 +66,8 @@ const sectionTitle = 'mb-6 flex items-center gap-3 font-mono text-sm tracking-wi
                   href={c.href}
                   target={c.href.startsWith('http') ? '_blank' : undefined}
                   rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  data-umami-event={c.event}
+                  data-umami-event-place="cv"
                   class="inline-flex items-center gap-2 text-fg transition-colors hover:text-accent"
                 >
                   <Icon name={c.icon} class="size-4 shrink-0 text-accent" />

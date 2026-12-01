@@ -46,6 +46,7 @@ const t = useTranslations(lang);
       <a
         href="#contact"
         data-magnetic
+        data-umami-event="hero-contact"
         class="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-bg shadow-[0_0_40px_-10px] shadow-accent transition-shadow hover:shadow-[0_0_50px_-5px] hover:shadow-accent"
       >
         {t('hero.contact')}
@@ -54,6 +55,8 @@ const t = useTranslations(lang);
       <a
         href={getRelativeLocaleUrl(lang, 'cv')}
         data-magnetic
+        data-umami-event="cv-open"
+        data-umami-event-place="hero"
         class="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-6 py-3 font-medium text-fg transition-colors hover:border-accent hover:text-accent"
       >
         <Icon name="file" class="size-4 transition-transform group-hover:-translate-y-0.5" />

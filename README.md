@@ -34,3 +34,17 @@ public/cv/         Downloadable CV
 | `RESEND_API_KEY` | Resend API key |
 | `CONTACT_TO_EMAIL` | Inbox that receives form messages |
 | `CONTACT_FROM_EMAIL` | Sender (defaults to `onboarding@resend.dev`) |
+| `PUBLIC_UMAMI_WEBSITE_ID` | Umami Cloud website ID for click analytics (has a default; set empty to disable) |
+
+## Analytics
+
+Page views and Core Web Vitals come from Vercel Web Analytics and Speed Insights. Button clicks are tracked with [Umami](https://umami.is) through `data-umami-event` attributes (the contact form calls `umami.track` after the request finishes). The script only loads when `PUBLIC_UMAMI_WEBSITE_ID` is not empty, and only counts on `eduardopisoni.dev`.
+
+| Event | Where |
+| :-- | :-- |
+| `cv-download` | Download button on the CV page |
+| `cv-open` | "CV" button in the hero |
+| `hero-contact` | "Contact" button in the hero |
+| `contact-email`, `contact-linkedin`, `contact-github` | Contact links (`place`: contact, cv, footer) |
+| `contact-form-sent`, `contact-form-error` | Contact form result |
+| `project-live`, `project-code` | Project links (`project`: name) |

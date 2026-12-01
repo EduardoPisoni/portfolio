@@ -22,8 +22,8 @@ const labels = {
 };
 
 const channels = [
-  { icon: 'mail', label: profile.email, href: `mailto:${profile.email}` },
-  { icon: 'linkedin', label: 'LinkedIn', href: profile.linkedin },
+  { icon: 'mail', label: profile.email, href: `mailto:${profile.email}`, event: 'contact-email' },
+  { icon: 'linkedin', label: 'LinkedIn', href: profile.linkedin, event: 'contact-linkedin' },
 ] as const;
 ---
 
@@ -42,6 +42,8 @@ const channels = [
                 href={c.href}
                 target={c.href.startsWith('http') ? '_blank' : undefined}
                 rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                data-umami-event={c.event}
+                data-umami-event-place="contact"
                 class="group inline-flex items-center gap-3 text-fg transition-colors hover:text-accent"
               >
                 <span class="grid size-10 place-items-center rounded-full border border-line transition-colors group-hover:border-accent">
