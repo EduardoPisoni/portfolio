@@ -48,3 +48,7 @@ Page views and Core Web Vitals come from Vercel Web Analytics and Speed Insights
 | `contact-email`, `contact-linkedin`, `contact-github` | Contact links (`place`: contact, cv, footer) |
 | `contact-form-sent`, `contact-form-error` | Contact form result |
 | `project-live`, `project-code` | Project links (`project`: name) |
+| `read-30s`, `read-90s` | Time with the tab visible on any page |
+| `scroll-50`, `scroll-90` | Real scroll depth on any page |
+
+To tell recruiters from bots (email link scanners, ATS crawlers, data-center IPs), `src/lib/umami.ts` sends the browser context (`tz`, `lang`, `langs`, `screen`, `viewport`, `touch`, `webdriver`, `headless`) as Umami session data, and adds `tz`, `lang`, `screen` and `webdriver` to every click event. A data-center visit with `tz: UTC`, `webdriver: true` or no reading events is almost always automated.

@@ -79,6 +79,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <script>
       import { animate, inView, scroll, stagger } from 'motion';
+      import { trackEngagement, trackVisitorContext } from '../lib/umami';
+
+      // Umami: contexto do navegador (fuso, idioma, tela, automação) e eventos de leitura,
+      // para separar recrutadores reais de robôs.
+      trackVisitorContext();
+      trackEngagement();
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

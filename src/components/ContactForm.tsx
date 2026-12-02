@@ -1,5 +1,6 @@
 ﻿import { useRef, useState, type ComponentProps } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { track } from '../lib/umami';
 
 type Labels = {
   name: string;
@@ -16,15 +17,6 @@ type Labels = {
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-declare global {
-  interface Window {
-    umami?: { track: (event: string, data?: Record<string, string | number>) => void };
-  }
-}
-
-/** Registra um evento no Umami, se o script estiver carregado (só em produção). */
-const track = (event: string, data?: Record<string, string | number>) => window.umami?.track(event, data);
 
 const inputClass =
   'peer w-full rounded-xl border border-line bg-bg/60 px-4 pt-6 pb-2 text-fg outline-none transition-colors placeholder-transparent focus:border-accent focus-visible:outline-none';
