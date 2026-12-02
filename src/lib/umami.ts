@@ -30,29 +30,45 @@ function whenUmami(cb: () => void) {
  */
 export function visitorContext(): UmamiData {
   const nav = navigator;
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
+  const webdriver = nav.webdriver === true;
+  const headless = /headless/i.test(nav.userAgent);
+
+  // Sinais de navegador automatizado. Cada um sozinho já é bem suspeito:
+  // - viewport maior que a tela: impossível num navegador real (a janela cabe na tela); acontece
+  //   quando um script define o tamanho da janela e deixa a tela no padrão do headless (800x600);
+  // - fuso UTC: padrão de servidor; pessoas usam o fuso local (ex.: Europe/London, não UTC).
+  const reasons: string[] = [];
+  if (window.innerWidth > screen.width + 10 || window.innerHeight > screen.height + 10) reasons.push('viewport>screen');
+  if (tz === 'UTC' || tz === 'Etc/UTC') reasons.push('tz-utc');
+  if (webdriver) reasons.push('webdriver');
+  if (headless) reasons.push('headless');
+
   return {
-    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown',
+    bot: reasons.length > 0,
+    botReasons: reasons.join(',') || 'none',
+    tz,
     lang: nav.language || 'unknown',
     langs: (nav.languages ?? []).slice(0, 3).join(','),
     screen: `${screen.width}x${screen.height}`,
     viewport: `${window.innerWidth}x${window.innerHeight}`,
     touch: nav.maxTouchPoints > 0,
-    webdriver: nav.webdriver === true,
-    headless: /headless/i.test(nav.userAgent),
+    webdriver,
+    headless,
   };
 }
 
 /**
  * Envia o contexto do visitante para o Umami:
  * - como dados da sessão (aba "Properties" do visitante);
- * - como propriedades de todos os cliques `data-umami-event` (ex.: `cv-open` passa a ter `tz`, `lang`...).
+ * - como propriedades de todos os cliques `data-umami-event` (ex.: `cv-open` passa a ter `bot`, `tz`...).
  */
 export function trackVisitorContext() {
   const ctx = visitorContext();
 
   // Os cliques do Umami leem os atributos `data-umami-event-*` na hora do clique.
   document.querySelectorAll<HTMLElement>('[data-umami-event]').forEach((el) => {
-    for (const key of ['tz', 'lang', 'screen', 'webdriver'] as const) {
+    for (const key of ['bot', 'botReasons', 'tz', 'lang', 'screen'] as const) {
       el.setAttribute(`data-umami-event-${key}`, String(ctx[key]));
     }
   });

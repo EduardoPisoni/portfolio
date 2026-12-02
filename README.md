@@ -51,4 +51,6 @@ Page views and Core Web Vitals come from Vercel Web Analytics and Speed Insights
 | `read-30s`, `read-90s` | Time with the tab visible on any page |
 | `scroll-50`, `scroll-90` | Real scroll depth on any page |
 
-To tell recruiters from bots (email link scanners, ATS crawlers, data-center IPs), `src/lib/umami.ts` sends the browser context (`tz`, `lang`, `langs`, `screen`, `viewport`, `touch`, `webdriver`, `headless`) as Umami session data, and adds `tz`, `lang`, `screen` and `webdriver` to every click event. A data-center visit with `tz: UTC`, `webdriver: true` or no reading events is almost always automated.
+To tell recruiters from bots (email link scanners, ATS crawlers, data-center IPs), `src/lib/umami.ts` sends the browser context (`bot`, `botReasons`, `tz`, `lang`, `langs`, `screen`, `viewport`, `touch`, `webdriver`, `headless`) as Umami session data, and adds `bot`, `botReasons`, `tz`, `lang` and `screen` to every click event.
+
+`bot` is `true` when any of these signals is present (listed in `botReasons`): `viewport>screen` (impossible in a real browser; typical of headless Chrome with its default 800x600 screen), `tz-utc`, `webdriver` or `headless`. Filter by `bot = false` in Umami to see only likely humans.
